@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>MODULE 2 · LESSON 2 — THE ADHD BRAIN · Step 1</title>
+<style>
+@font-face {
+  font-family: "Montserrat";
+  src: url("../../../adhd_4k_recipe/assets/Montserrat-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../../../adhd_4k_recipe/assets/Montserrat-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: block;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 864px;
+  height: 1152px;
+  overflow: hidden;
+  background: #fff;
+}
+body {
+  font-family: Montserrat, "Segoe UI", sans-serif;
+  color: #0A1628;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.poster {
+  position: relative;
+  width: 864px;
+  height: 1152px;
+  background: #F4F7FA;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  position: absolute; left: 0; top: 0; right: 0; height: 78px;
+  background: #002041;
+  border-radius: 0 0 18px 18px;
+  color: #fff;
+  display: flex; align-items: center;
+  padding: 0 16px 0 22px;
+  z-index: 5;
+}
+.bursts { position: absolute; left: 12px; top: 20px; width: 18px; height: 34px; }
+.bursts span { position: absolute; background: #F7CA13; border-radius: 2px; height: 4px; }
+.bursts span:nth-child(1) { width: 14px; top: 4px; transform: rotate(-32deg); }
+.bursts span:nth-child(2) { width: 16px; top: 14px; }
+.bursts span:nth-child(3) { width: 14px; top: 24px; transform: rotate(32deg); }
+.header-text { flex: 1; padding-left: 22px; }
+.header-text h1 {
+  font-weight: 800; font-size: 20px; letter-spacing: -0.2px; line-height: 1.1;
+}
+.header-text h1 .yl { color: #F7CA13; }
+.header-text p {
+  font-style: italic; font-weight: 500; font-size: 11.5px;
+  margin-top: 4px; color: #E8EEF4; line-height: 1.25;
+}
+.badge {
+  flex: 0 0 auto;
+  background: #FACC1E; color: #002041;
+  border-radius: 999px;
+  font-weight: 800; font-size: 13px;
+  padding: 8px 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+.badge .ck {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #002041; color: #FACC1E;
+  display: grid; place-items: center; font-size: 10px;
+}
+
+/* Cards */
+.card {
+  position: absolute;
+  background: #fff;
+  border: 2px solid #1A4A70;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.card-h {
+  background: #002041; color: #fff;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px;
+  font-weight: 800; font-size: 12.5px; letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.card-h .n {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #F7CA13; color: #002041;
+  display: grid; place-items: center; font-size: 12px; font-weight: 900;
+}
+.card-h small {
+  font-weight: 600; font-size: 10.5px; text-transform: none;
+  color: #C9D7E6; margin-left: 4px; letter-spacing: 0;
+}
+
+/* Section 1 */
+.s1 { left: 16px; top: 92px; width: 832px; height: 292px; }
+.s1-body { display: grid; grid-template-columns: 1.05fr 1fr; height: calc(100% - 36px); }
+.s1-left { padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 8px; }
+.s1-left .lead {
+  font-size: 13.2px; font-weight: 700; line-height: 1.35; color: #0A1628;
+}
+.s1-left .lead b { color: #002041; }
+.art {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 0;
+}
+.art img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.s1-right {
+  border-left: 1.5px solid #D5E0EA;
+  padding: 10px 12px 8px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.labels {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px;
+  font-size: 10px; line-height: 1.2;
+}
+.labels .lab { display: flex; flex-direction: column; }
+.labels b { font-weight: 800; font-size: 10.5px; }
+.labels span { font-style: italic; font-weight: 600; color: #5B6B7B; font-size: 9.5px; }
+.lab.blue b { color: #1F8FD6; }
+.lab.green b { color: #4FA83A; }
+.lab.orange b { color: #E8871F; }
+.lab.purple b { color: #8B4FBF; }
+
+/* Section 2 */
+.s2 { left: 16px; top: 396px; width: 832px; height: 232px; }
+.s2-body { padding: 8px 10px 10px; display: grid; gap: 6px; }
+.row {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 10px;
+  align-items: center;
+  border-radius: 10px;
+  padding: 6px 10px;
+  border: 1.5px solid #E2EAF1;
+}
+.row .mini {
+  width: 48px; height: 40px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  background: #fff;
+}
+.row .mini svg { width: 42px; height: 34px; }
+.row .copy b { display: block; font-size: 12px; font-weight: 800; margin-bottom: 2px; }
+.row .copy p { font-size: 11px; line-height: 1.3; color: #243447; font-weight: 600; }
+.row .copy .adhd { color: #002041; font-weight: 800; }
+.row.blue { background: #EAF6FC; border-color: #B7DCEF; }
+.row.blue b { color: #1F8FD6; }
+.row.green { background: #EEF8E8; border-color: #C5E5B4; }
+.row.green b { color: #3F8A22; }
+.row.orange { background: #FFF3E6; border-color: #F3D2A8; }
+.row.orange b { color: #D97706; }
+.row.purple { background: #F4ECFB; border-color: #D9C2EF; }
+.row.purple b { color: #8B4FBF; }
+
+/* Section 3 */
+.s3 { left: 16px; top: 640px; width: 832px; height: 330px; }
+.s3-body {
+  display: grid;
+  grid-template-columns: 250px 1fr 250px;
+  gap: 10px;
+  padding: 10px 12px 12px;
+  height: calc(100% - 36px);
+}
+.s3-mid { display: grid; gap: 7px; align-content: start; padding-top: 4px; }
+.skill {
+  display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: center;
+  background: #F7FAFC; border: 1px solid #E2EAF1; border-radius: 10px;
+  padding: 7px 9px;
+}
+.skill .ic {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: grid; place-items: center; background: #fff; border: 1px solid #D7E0EA;
+}
+.skill b { font-size: 11.5px; font-weight: 800; display: block; }
+.skill span { font-size: 10px; color: #5B6B7B; font-weight: 600; line-height: 1.25; }
+.s3-right { display: grid; gap: 8px; align-content: start; }
+.chem, .clin {
+  border-radius: 12px; padding: 10px 11px; border: 1.8px solid;
+}
+.chem { background: #F3F8FC; border-color: #9EC9E8; }
+.chem h4 { font-size: 11.5px; font-weight: 800; color: #002041; margin-bottom: 7px; }
+.chem .line {
+  display: grid; grid-template-columns: 18px 1fr; gap: 7px;
+  margin-top: 6px; font-size: 10.5px; line-height: 1.3; font-weight: 600;
+}
+.chem .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 2px; }
+.chem .dot.na { background: #1F8FD6; }
+.chem .dot.da { background: #EF8A2A; }
+.clin { background: #EEF8E8; border-color: #5FAD3D; }
+.clin h4 { font-size: 11.5px; font-weight: 800; color: #2F7A1C; margin-bottom: 5px; }
+.clin p { font-size: 11px; line-height: 1.35; font-weight: 600; color: #243447; }
+
+/* Footer */
+.foot {
+  position: absolute; left: 16px; right: 16px; bottom: 14px;
+  display: grid; grid-template-columns: 1.15fr 1fr 1.15fr; gap: 8px;
+}
+.fbox {
+  border-radius: 12px; padding: 10px 11px; min-height: 78px;
+  border: 1.8px solid;
+}
+.fbox h3 { font-size: 10.5px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.03em; }
+.fbox p, .fbox li { font-size: 10.5px; line-height: 1.3; font-weight: 600; }
+.fbox ul { list-style: none; }
+.fbox li::before { content: "✓ "; color: #2F7A1C; font-weight: 900; }
+.fbox.navy { background: #002041; color: #fff; border-color: #002041; }
+.fbox.navy h3 { color: #F7CA13; }
+.fbox.warn { background: #FDECEB; border-color: #E8A29A; color: #7A1F18; }
+.fbox.warn h3 { color: #C0392B; }
+.fbox.take { background: #FFF8E1; border-color: #F2C14E; color: #243447; }
+.fbox.take h3 { color: #8A6A00; }
+</style>
+</head>
+<body>
+<div class="poster" id="board">
+  <header class="header">
+    <div class="bursts" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="header-text">
+      <h1><span class="yl">MODULE 2</span> · LESSON 2 — THE ADHD BRAIN</h1>
+      <p>The key brain networks, what they do, and how they work differently in ADHD.</p>
+    </div>
+    <div class="badge"><span class="ck">✓</span> Step 1 of 5</div>
+  </header>
+
+  <section class="card s1">
+    <div class="card-h"><span class="n">1</span> The big idea <small>Networks, not one broken spot</small></div>
+    <div class="s1-body">
+      <div class="s1-left">
+        <p class="lead"><b>ADHD involves differences in how four brain networks connect and switch between tasks</b>, not one broken area.</p>
+        <div class="art"><img src="assets/kids_puzzle_x4.png" alt="" width="1380" height="620"></div>
+      </div>
+      <div class="s1-right">
+        <div class="art"><img src="assets/brain_networks_x4.png" alt="" width="1300" height="820"></div>
+        <div class="labels">
+          <div class="lab blue"><b>Executive control</b><span>Prefrontal cortex (front)</span></div>
+          <div class="lab orange"><b>Default mode</b><span>Midline brain regions</span></div>
+          <div class="lab green"><b>Reward network</b><span>Striatum (deep)</span></div>
+          <div class="lab purple"><b>Timing network</b><span>Cerebellum (back)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card s2">
+    <div class="card-h"><span class="n">2</span> The four key networks in ADHD</div>
+    <div class="s2-body">
+      <div class="row blue">
+        <div class="mini" aria-hidden="true">
+          <svg viewBox="0 0 84 68" xmlns="http://www.w3.org/2000/svg"><ellipse cx="42" cy="34" rx="30" ry="22" fill="#f3e1e7" stroke="#c98ea2" stroke-width="2"/><path d="M18 30 C24 16,40 12,48 18 C44 32,34 42,24 44 C20 40,18 35,18 30Z" fill="#1f8fd6"/></svg>
+        </div>
+        <div class="copy">
+          <b>Executive control network (Prefrontal cortex)</b>
+          <p>Plans, holds information, brakes impulses. <span class="adhd">In ADHD:</span> weaker control and distraction.</p>
+        </div>
+      </div>
+      <div class="row green">
+        <div class="mini" aria-hidden="true">
+          <svg viewBox="0 0 84 68" xmlns="http://www.w3.org/2000/svg"><ellipse cx="42" cy="34" rx="30" ry="22" fill="#f3e1e7" stroke="#c98ea2" stroke-width="2"/><ellipse cx="42" cy="36" rx="9" ry="7" fill="#5fad3d"/></svg>
+        </div>
+        <div class="copy">
+          <b>Reward network (Striatum)</b>
+          <p>Dopamine motivation. <span class="adhd">In ADHD:</span> immediate small rewards win and boring tasks feel hard.</p>
+        </div>
+      </div>
+      <div class="row orange">
+        <div class="mini" aria-hidden="true">
+          <svg viewBox="0 0 84 68" xmlns="http://www.w3.org/2000/svg"><ellipse cx="42" cy="34" rx="30" ry="22" fill="#f3e1e7" stroke="#c98ea2" stroke-width="2"/><path d="M36 18 C44 14,54 16,56 24 C52 34,46 40,40 42 C36 36,34 26,36 18Z" fill="#ef8a2a"/></svg>
+        </div>
+        <div class="copy">
+          <b>Default mode network</b>
+          <p>Daydreaming / rest mode. <span class="adhd">In ADHD:</span> may not quiet during tasks.</p>
+        </div>
+      </div>
+      <div class="row purple">
+        <div class="mini" aria-hidden="true">
+          <svg viewBox="0 0 84 68" xmlns="http://www.w3.org/2000/svg"><ellipse cx="42" cy="34" rx="30" ry="22" fill="#f3e1e7" stroke="#c98ea2" stroke-width="2"/><path d="M52 42 C60 40,68 44,69 50 C66 58,56 60,50 55 C49 50,50 45,52 42Z" fill="#8b4fbf"/></svg>
+        </div>
+        <div class="copy">
+          <b>Timing network (Cerebellum)</b>
+          <p>Smooth flow of movement and thought. <span class="adhd">In ADHD:</span> time blindness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card s3">
+    <div class="card-h"><span class="n">3</span> Step 1 · A closer look — the prefrontal cortex</div>
+    <div class="s3-body">
+      <div class="art"><img src="assets/pfc_closeup_x4.png" alt="" width="1100" height="800"></div>
+      <div class="s3-mid">
+        <div class="skill">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1f8fd6" stroke-width="2.2"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+          </div>
+          <div><b>Attention</b><span>Holds focus on what matters now</span></div>
+        </div>
+        <div class="skill">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8b4fbf" stroke-width="2.2"><path d="M8 9a4 4 0 1 1 8 0c0 2.5-2 3.5-2 5H10c0-1.5-2-2.5-2-5z"/><path d="M10 17h4"/></svg>
+          </div>
+          <div><b>Working memory</b><span>Keeps a few steps in mind while you use them</span></div>
+        </div>
+        <div class="skill">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3f8a22" stroke-width="2.2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+          </div>
+          <div><b>Planning</b><span>Orders actions toward a goal</span></div>
+        </div>
+        <div class="skill">
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#c0392b" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>
+          </div>
+          <div><b>Inhibition</b><span>Puts the brakes on impulses</span></div>
+        </div>
+      </div>
+      <div class="s3-right">
+        <div class="chem">
+          <h4>It depends on two key chemical signals</h4>
+          <div class="line"><span class="dot na"></span><div><b>Noradrenaline (α2A)</b> strengthens task-relevant signals.</div></div>
+          <div class="line"><span class="dot da"></span><div><b>Dopamine (D1)</b> reduces mental “noise”.</div></div>
+        </div>
+        <div class="clin">
+          <h4>Clinical relevance</h4>
+          <p>Stimulants, atomoxetine and guanfacine target these signalling systems in the prefrontal cortex.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="fbox navy">
+      <h3>Networks implicated in ADHD</h3>
+      <p>Prefrontal cortex, striatum, cerebellum and the default-mode network. Group differences only.</p>
+    </div>
+    <div class="fbox warn">
+      <h3>⚠ A scan cannot diagnose ADHD</h3>
+      <p>These are average differences between large groups. Diagnosis stays clinical.</p>
+    </div>
+    <div class="fbox take">
+      <h3>✓ Key takeaways</h3>
+      <ul>
+        <li>Differences in how four brain networks connect</li>
+        <li>Prefrontal cortex is a treatment target</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

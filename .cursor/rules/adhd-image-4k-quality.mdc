@@ -1,0 +1,23 @@
+---
+description: Owner-approved ADHD 4K image quality — Real-ESRGAN anime 6B only; no redraw
+alwaysApply: true
+---
+
+# Image quality (ADHD 4K recipe)
+
+**Default replace flow:** when the owner uploads a teaching board to swap into a
+lesson, **automatically** run the ADHD 4K recipe, export site sizes, wire HTML,
+and bump `?v=` — do not wait for them to say “4K”. Skip only for clear
+UI-screenshot redesigns (HTML/CSS) or if they say “no upscale”.
+
+When sharpening or “making 4K” course boards while keeping design identical:
+
+- **Do not** redraw, regenerate, restyle, or use an image generator on an approved board.
+- **Do** use only `adhd_4k_recipe/super_resolve.py` (see `adhd_4k_recipe/GUIDE.md` and `AGENTS.md`).
+- Model: Real-ESRGAN **x4plus anime 6B** ONNX, CPU; tile **320**, overlap **24**, raised-cosine blend; output **4×**.
+- If source width **> 2000**: box-filter the ×4 result to **2×**, then UnsharpMask(radius 1.1, percent 110, threshold 2).
+- Save lossless PNG + JPEG quality **92**, 4:4:4 (`subsampling=0`).
+- Source = the true illustrated/upload master — never a soft Lanczos fake-4K.
+- Export site sizes and bump `?v=` in `index.html`. Report real pixel sizes.
+
+Also follow `IMAGEINSTRUCTION.MD` for teaching depth and visual family.

@@ -2,12 +2,16 @@
   "use strict";
 
   function installDiagnosisFlow() {
-    var panel = document.querySelector('.gst-p[data-i="5"]');
+    // Only the Module 1 "What ADHD is" stepper owns this flowchart.
+    // Never overwrite other galleries that also use data-i="5" (e.g. Module 2).
+    var panel = document.querySelector('#m1 .gst-p[data-i="5"]');
     if (!panel) return;
 
     var rule = panel.querySelector(".gst-rule");
     var body = panel.querySelector(".gst-body");
     if (!body || body.querySelector(".dx-flow")) return;
+    // If the panel already has a teaching figure, leave it alone.
+    if (body.querySelector("img, figure, .m2-info")) return;
 
     if (rule) {
       rule.textContent = "Follow the evidence pathway before making and recording a diagnosis.";

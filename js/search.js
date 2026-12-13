@@ -31,7 +31,9 @@
     misuse:['misuse','diversion','substance'], pip:['prescriber','independent'], cdao:['accountable','controlled'], ssp:['shortage','protocol'], owing:['owing','owings'], diversion:['diversion','misuse'], drugs:['substance','drug'], alcohol:['alcohol','audit'], cannabis:['cannabis','substance'],
     shared:['shared','care'], review:['review','annual'], monitoring:['monitoring','monitor'], side:['adverse','side'], effects:['effects','adverse'], interaction:['interaction','interactions'], interactions:['interaction','interactions'],
     convert:['conversion','switching','switch'], conversion:['convert','switching','switch'], converting:['conversion','switch'], switch:['switching','conversion'], swap:['switch','switching'],
-    ir:['immediate-release','immediate'], mr:['modified-release','modified'], xl:['modified-release'], er:['modified-release'], pr:['prolonged-release'], prodrug:['lisdexamfetamine'], taper:['stopping','stop'], qt:['qt','prolongation','guanfacine']
+    ir:['immediate-release','immediate'], mr:['modified-release','modified'], xl:['modified-release'], er:['modified-release'], pr:['prolonged-release'], prodrug:['lisdexamfetamine'], taper:['stopping','stop'], qt:['qt','prolongation','guanfacine'],
+    ukaan:['ukaan','quality','standard'], aqas:['ukaan','quality','standard'], stigma:['stigma','masking','self-belief'], masking:['masking','stigma'], rsd:['rejection'],
+    executive:['executive','barkley','brown'], barkley:['barkley','inhibition'], brown:['brown','executive'], models:['thinking','models','barkley','brown'], report:['report','write'], formulation:['formulation','argue'], informant:['informant','informants','collateral'], collateral:['collateral','informant']
   };
 
   /* ---------- index ---------- */

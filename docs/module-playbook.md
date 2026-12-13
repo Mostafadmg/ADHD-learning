@@ -138,6 +138,8 @@ practical point, and the source in `s:`. Never "NG87 1.2.3." alone. Use real-sou
 - Overview is its own page; Next starts lesson 1. Lesson progress segments are clickable.
 - Quizzes and sources live at the end, not inside lessons; sources in a closed dropdown but always kept.
 - Painted, warm, semi-realistic image style (`docs/image-style-guide.md`); no text errors in images.
+- Sharp / 4K delivery for approved boards: **ADHD 4K recipe only** (`adhd_4k_recipe/GUIDE.md`, `AGENTS.md`) —
+  Real-ESRGAN anime 6B, no redraw; owner signed this quality off on Module 2 Thinking models (20 Nov 2026).
 - Wants commercial quality: a paid course for clinicians that could be sold.
 - No boxes inside boxes, even padding (~1.5rem) inside cards, one thing at a time (steppers, tabs), every lesson
   about 2 screens or less, practice and tools at the module's end, references only in the closed sources dropdown,

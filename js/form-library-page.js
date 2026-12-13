@@ -7,9 +7,8 @@
   var source = page && page.querySelector('[data-formlib]');
   if(!page || !source) return;
 
-  /* Surface the tool in the permanent course menu and on the home workspace
-     card. These are injected because the original navigation is deliberately
-     kept as a single compact HTML line. */
+  /* Surface the tool in the permanent course menu. The original navigation
+     is deliberately kept as a single compact HTML line. */
   var courseMenu = document.getElementById('sb-list');
   if(courseMenu && !courseMenu.querySelector('a[href="#form-library"]')){
     var heads = courseMenu.querySelectorAll('.navhead');
@@ -24,15 +23,6 @@
       workspaceHead.insertAdjacentElement('afterend', item);
     }
   }
-  var homeActions = document.querySelector('#home .ws-start .ws-btns');
-  if(homeActions && !homeActions.querySelector('a[href="#form-library"]')){
-    var homeLink = document.createElement('a');
-    homeLink.className = 'btn secondary';
-    homeLink.href = '#form-library';
-    homeLink.textContent = 'Open form library';
-    homeActions.appendChild(homeLink);
-  }
-
   var tabs = Array.prototype.slice.call(source.querySelectorAll('.fl-tab'));
   var groups = Array.prototype.slice.call(source.querySelectorAll('.flp-col'));
   var panels = source.querySelector('.fl-panels');

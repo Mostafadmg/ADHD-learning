@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Four forms of stigma and what they do</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap");
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 864px; height: 1152px; overflow: hidden; background: #f4f7fb; }
+  body {
+    font-family: "Source Sans 3", "Segoe UI", sans-serif;
+    color: #16324f;
+    padding: 18px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .title {
+    background: #16324f;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+  }
+  .sec {
+    background: #fff;
+    border: 1px solid #d7e2ec;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sec-h {
+    background: #16324f;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+  }
+  .sec-b { padding: 10px 12px; }
+  .a-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .a-grid p { font-size: 13.5px; line-height: 1.35; }
+  .hero {
+    width: 100%;
+    height: 118px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #eef5f4;
+  }
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .chip {
+    background: #e7f4f1;
+    color: #0b6664;
+    border: 1px solid #b7ddd6;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .forms {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .form {
+    background: #f7fafc;
+    border: 1px solid #e1eaf1;
+    border-radius: 8px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 210px;
+  }
+  .form img {
+    width: 100%;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eef5f4;
+  }
+  .n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #0b6664;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    margin-right: 5px;
+  }
+  .form h3 {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .quote {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #a8432e;
+    line-height: 1.25;
+  }
+  .form p { font-size: 11.2px; line-height: 1.3; color: #243b53; }
+  .channels {
+    margin-top: 8px;
+    background: #e7f4f1;
+    border: 1px solid #b7ddd6;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0b6664;
+  }
+  .effects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .eff {
+    background: #f7fafc;
+    border: 1px solid #e1eaf1;
+    border-radius: 8px;
+    padding: 7px 8px;
+  }
+  .eff b {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .eff span { font-size: 11px; line-height: 1.3; color: #243b53; }
+  .note {
+    margin-top: 7px;
+    border-left: 4px solid #a8432e;
+    background: #fff6f2;
+    border-radius: 0 8px 8px 0;
+    padding: 6px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .qs { display: grid; gap: 5px; }
+  .q {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    gap: 7px;
+    align-items: start;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .dot {
+    width: 10px; height: 10px; margin-top: 4px;
+    border-radius: 50%;
+    background: #0b6664;
+  }
+  .q small { display: block; color: #4a657a; font-size: 11px; font-weight: 600; margin-top: 1px; }
+  .acts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .act {
+    background: #eef7f4;
+    border: 1px solid #c5e3db;
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .act b { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 3px; color: #0b4131; }
+  .act span { font-size: 11.2px; line-height: 1.3; color: #243b53; }
+  .foot {
+    background: #16324f;
+    color: #fff;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <header class="title">Four forms of stigma and what they do</header>
+
+  <section class="sec">
+    <div class="sec-h">A · What this means</div>
+    <div class="sec-b a-grid">
+      <div>
+        <p>Stigma can come from other people, from systems and rules, from people close to the person, or from the person’s own beliefs. Naming the form helps you ask better questions and avoid blaming someone for how they cope.</p>
+        <div class="labels">
+          <span class="chip">Public</span>
+          <span class="chip">Structural</span>
+          <span class="chip">By association</span>
+          <span class="chip">Self-stigma</span>
+        </div>
+      </div>
+      <img class="hero" src="vignettes/hero.jpg" alt="">
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">B · The four forms</div>
+    <div class="sec-b">
+      <div class="forms">
+        <article class="form">
+          <img src="vignettes/public.jpg" alt="">
+          <h3><span class="n">1</span>Public stigma</h3>
+          <div class="quote">“ADHD is just an excuse.”</div>
+          <p>Negative stereotypes and comments from others that frame ADHD as laziness or lack of discipline.</p>
+        </article>
+        <article class="form">
+          <img src="vignettes/structural.jpg" alt="">
+          <h3><span class="n">2</span>Structural stigma</h3>
+          <div class="quote">“Rigid systems with no adjustments.”</div>
+          <p>Barriers built into rules, workplaces, schools or services that make fair participation harder.</p>
+        </article>
+        <article class="form">
+          <img src="vignettes/association.jpg" alt="">
+          <h3><span class="n">3</span>Stigma by association</h3>
+          <div class="quote">“You’re doing it wrong” (said to a parent).</div>
+          <p>Judgement aimed at partners, parents or carers linked to the person.</p>
+        </article>
+        <article class="form">
+          <img src="vignettes/self.jpg" alt="">
+          <h3><span class="n">4</span>Self-stigma</h3>
+          <div class="quote">“I always let people down.”</div>
+          <p>Taking unfair messages in as identity, which can lower confidence and help-seeking.</p>
+        </article>
+      </div>
+      <div class="channels">Channels: Direct comments · Indirect media messages · Anticipated future judgement</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">C · Effects on life (possible, not inevitable)</div>
+    <div class="sec-b">
+      <div class="effects">
+        <div class="eff"><b>Masking</b><span>Hiding traits to fit in or avoid criticism.</span></div>
+        <div class="eff"><b>Withholding diagnosis</b><span>Not disclosing, which can block support.</span></div>
+        <div class="eff"><b>Avoiding help</b><span>Putting off assessment or treatment.</span></div>
+        <div class="eff"><b>Expecting judgement</b><span>Assuming professionals will dismiss them.</span></div>
+        <div class="eff"><b>Low self-esteem</b><span>A harsh, unfair view of the self.</span></div>
+        <div class="eff"><b>“I can’t” beliefs</b><span>Assuming opportunities are not for people like them.</span></div>
+      </div>
+      <div class="note">These responses are possible, not inevitable. They are not a diagnostic test for ADHD.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">D · Questions for assessment</div>
+    <div class="sec-b qs">
+      <div class="q"><span class="dot"></span><div>Which messages have you heard about your difficulties?<small>Explores public and structural stigma.</small></div></div>
+      <div class="q"><span class="dot"></span><div>What have you come to believe about yourself?<small>Explores self-stigma without blame.</small></div></div>
+      <div class="q"><span class="dot"></span><div>Has worry about judgement stopped you seeking help or saying how hard things are?<small>Explores masking and help-seeking.</small></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">E · From understanding to action</div>
+    <div class="sec-b acts">
+      <div class="act"><b>Listen without blame</b><span>Treat coping strategies as information, not proof of character.</span></div>
+      <div class="act"><b>Keep diagnosis separate</b><span>Stigma matters clinically but does not replace ADHD criteria or a full assessment.</span></div>
+      <div class="act"><b>Agree one support</b><span>Name strengths, challenge unfair labels, agree one practical adjustment, and review functioning and self-belief.</span></div>
+    </div>
+  </section>
+
+  <footer class="foot">Public, structural, associative and self-stigma can all shape what people tell you and whether they seek help.</footer>
+</body>
+</html>

@@ -25,9 +25,10 @@ body{background:var(--page)}
 
 /* ---------- sidebar ---------- */
 nav.sidebar{background:#fff;border-right:1px solid var(--line);padding:1.1rem 1rem 2rem}
-.sb-toggle{border-color:transparent;color:var(--muted)}
+.sb-toggle{border-color:transparent;color:var(--muted);min-height:44px}
 .sb-toggle:hover{background:#f4f7f9}
-.sb-toggle .sb-ico{background:#f2f5f8;color:var(--muted)}
+.sb-toggle .sb-ico{flex:0 0 32px;height:32px;border-radius:8px;background:#e8f5f4;color:var(--teal)}
+.sb-toggle .sb-ico svg,.sb-context-back .sb-back-ic svg{display:block;width:20px;height:20px}
 nav.sidebar .navhead{text-transform:none;letter-spacing:0;font-size:.8rem;font-weight:600;color:#8796a5}
 
 /* Course menu (home and pages outside a module) */
@@ -39,11 +40,10 @@ nav.sidebar li.sb-start>a{border-radius:999px;justify-content:center}
 
 /* Module menu: plain links, the module name, then the lessons as a progress track */
 .sb-context{gap:.55rem}
-.sb-context-back:not(.sb-context-start){border-color:transparent!important;background:transparent!important;box-shadow:none!important;padding:.35rem .25rem!important;color:var(--muted)!important;font-size:.92rem}
-.sb-context-back:not(.sb-context-start):hover{background:#f4f7f9!important}
-.sb-context-back:not(.sb-context-start) .sb-back-ic{background:transparent;color:var(--muted)}
-.sb-context-start{justify-content:center;padding:.6rem 1rem!important;border-radius:999px!important;font-size:.95rem}
-.sb-context-start .sb-back-ic{display:none!important}
+.sb-context-back{border-color:transparent!important;background:transparent!important;box-shadow:none!important;padding:.35rem .65rem!important;color:var(--muted)!important;font-size:.92rem;min-height:44px}
+.sb-context-back:hover{background:#f4f7f9!important}
+.sb-context-back:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.sb-context-back .sb-back-ic{flex:0 0 32px;height:32px;border-radius:8px;background:#e8f5f4;color:var(--teal)}
 nav.sidebar .sb-context-head{grid-template-columns:1fr;padding:.85rem .25rem .25rem;background:transparent;border:0;box-shadow:none}
 nav.sidebar .sb-context-head .sb-context-num{display:none}
 nav.sidebar .sb-context-kicker{text-transform:none;letter-spacing:0;font-size:.85rem;font-weight:600}
@@ -63,10 +63,10 @@ nav.sidebar .sb-context-rule{display:none}
 .sb-lesson-state{display:none}
 .sb-lesson-time{font-size:.75rem;color:#8796a5}
 
-/* Collapsed rail (desktop): keep the module number and the start icon, and centre the track on the icons */
+/* Collapsed rail (desktop): keep the module number and centre the track on the icons. */
 @media (min-width:901px){
   html.sb-collapsed nav.sidebar .sb-context-head .sb-context-num{display:grid}
-  html.sb-collapsed .sb-context-start .sb-back-ic{display:grid!important}
+  html.sb-collapsed .sb-context-back{padding:0!important}
   html.sb-collapsed .sb-context-list::before{left:21px}
   html.sb-collapsed .sb-context-list button[aria-current="step"] .sb-lesson-num{border-color:transparent}
 }
@@ -108,3 +108,18 @@ main{margin:0 auto}
 .hm-grp .mcard{border-radius:18px;box-shadow:var(--card-shadow)}
 .hm-grp .mcard .mc-n{border-radius:50%;background:#fff;color:var(--teal);box-shadow:0 0 0 2px var(--teal-l)}
 .hm-grp .mcard.done .mc-n{background:var(--green);color:#fff}
+
+/* Home: slim welcome bar (9 Nov 2026) replaces the large hero; audience and scope live in "About this course" */
+#home .hero.hero-slim{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.9rem 2rem;padding:1.15rem 1.6rem}
+#home .hero-slim h1{font-size:clamp(1.3rem,2.1vw,1.65rem);line-height:1.2;margin:0 0 .3rem}
+#home .hero-slim .hs-txt p{margin:0;font-size:.95rem;line-height:1.5;max-width:62ch}
+#home .hero-slim .hs-btns{margin:0;flex:none}
+#home .hero-slim .btn{text-decoration:none}
+@media (max-width:700px){#home .hero.hero-slim{padding:1rem 1.1rem}#home .hero-slim .hs-btns{width:100%;text-align:center}}
+
+/* Lesson menu (9 Nov 2026): a progress bar under the module title, and a tick for finished lessons */
+nav.sidebar .sb-context-bar{display:block;height:5px;border-radius:999px;background:#e6edf1;margin-top:.5rem;overflow:hidden}
+nav.sidebar .sb-context-bar i{display:block;height:100%;background:var(--teal);border-radius:inherit;transition:width .3s}
+.sb-context-list button.done:not([aria-current="step"]) .sb-lesson-num{font-size:0}
+.sb-context-list button.done:not([aria-current="step"]) .sb-lesson-num::after{content:"✓";font-size:.78rem;font-weight:700;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){nav.sidebar .sb-context-bar i{transition:none}}

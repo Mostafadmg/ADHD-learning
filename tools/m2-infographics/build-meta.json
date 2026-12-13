@@ -1,0 +1,11 @@
+{
+  "steps": [
+    "m2-brain-1-prefrontal",
+    "m2-brain-2-striatum",
+    "m2-brain-3-pathways",
+    "m2-brain-4-wider",
+    "m2-brain-5-clinical"
+  ],
+  "css_width": 1080,
+  "scale": 3
+}

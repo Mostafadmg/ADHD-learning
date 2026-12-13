@@ -1,0 +1,109 @@
+/* Design A: Clear Clinic. A calm, light refresh of the current layout.
+   One container per screen, colour only where it carries meaning, quiet chrome, centred reading column.
+   Mock-up only: loaded on top of css/styles.css to take screenshots. */
+:root{
+  --a-page:#eef3f6; --a-ink:#1b2b3a; --a-muted:#5b6b7b; --a-line:#dce4ea;
+  --a-teal:#0b6664; --a-mint:#ddf1ee; --a-coral:#b54a2e;
+}
+html body{background:var(--a-page)!important;color:var(--a-ink)}
+
+/* Top bar: white, hairline, search as a soft field */
+html body .topbar{background:#fff!important;color:var(--a-ink)!important;box-shadow:none!important;border-bottom:1px solid var(--a-line);padding:.7rem 1.4rem!important}
+html body .topbar .brand{color:var(--a-ink)!important;font-size:1.12rem}
+html body .topbar .brand .logo{border-radius:9px}
+html body .ss-box{background:#f2f5f8!important;border:1px solid transparent!important;color:var(--a-ink)!important;border-radius:999px!important;height:42px!important;padding:0 .9rem!important}
+html body .ss-in::placeholder{color:var(--a-muted)!important}
+html body .ss-kbd{background:#fff!important;color:var(--a-muted)!important;border-color:var(--a-line)!important}
+html body .progress-pill{background:transparent!important;color:var(--a-muted)!important;font-size:.88rem!important}
+html body .progress-pill .bar{background:#e3eaef!important}
+html body .progress-pill .bar span{background:var(--a-teal)!important}
+
+/* Sidebar: plain white column, lessons as a progress track */
+html body nav.sidebar{background:#fff!important;border-right:1px solid var(--a-line)!important;box-shadow:none!important;padding:1.1rem 1rem 2rem!important}
+html body .sb-toggle{border:0!important;background:transparent!important;box-shadow:none!important;color:var(--a-muted)!important;padding:.3rem .2rem!important}
+html body .sb-toggle .sb-ico{background:#f2f5f8!important;color:var(--a-muted)!important}
+html body .sb-context{gap:.55rem!important}
+html body .sb-context-back:not(.sb-context-start){border:0!important;background:transparent!important;box-shadow:none!important;padding:.35rem .2rem!important;color:var(--a-muted)!important;font-size:.92rem}
+html body .sb-context-back:not(.sb-context-start) .sb-back-ic{background:transparent!important;color:var(--a-muted)!important;flex-basis:20px!important}
+html body .sb-context-start{border-radius:999px!important;padding:.55rem 1rem!important;justify-content:center;font-size:.95rem}
+html body .sb-context-start .sb-back-ic{display:none!important}
+html body .sb-context-head{background:transparent!important;border:0!important;box-shadow:none!important;padding:.9rem .2rem .3rem!important;grid-template-columns:1fr!important}
+html body .sb-context-head .sb-context-num{display:none!important}
+html body .sb-context-kicker{text-transform:none!important;letter-spacing:0!important;font-size:.85rem!important;color:var(--a-teal)!important;font-weight:600!important}
+html body .sb-context-title{font-size:1.12rem!important;line-height:1.3!important}
+html body .sb-context-progress{font-size:.82rem!important}
+html body .sb-context-rule{display:none!important}
+html body .sb-context-list{position:relative;gap:0!important;margin-top:.4rem!important}
+html body .sb-context-list::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:2px;background:var(--a-line)}
+html body .sb-context-list button{grid-template-columns:24px minmax(0,1fr) auto!important;min-height:42px!important;padding:.4rem .5rem .4rem .45rem!important;background:transparent!important;box-shadow:none!important;border-radius:10px!important}
+html body .sb-context-list button:hover{background:#f4f7f9!important}
+html body .sb-context-list .sb-lesson-num{position:relative;z-index:1;width:22px!important;height:22px!important;border-radius:50%!important;font-size:.72rem!important;background:#fff!important;border:2px solid #c9d5de!important;color:var(--a-muted)!important;display:grid;place-items:center}
+html body .sb-context-list button.done .sb-lesson-num{background:var(--a-teal)!important;border-color:var(--a-teal)!important;color:#fff!important}
+html body .sb-context-list button[aria-current="step"]{background:var(--a-mint)!important}
+html body .sb-context-list button[aria-current="step"] .sb-lesson-num{background:#fff!important;border:3px solid var(--a-teal)!important;color:var(--a-teal)!important}
+html body .sb-context-list button[aria-current="step"] .sb-lesson-title{color:var(--a-ink)!important;font-weight:600}
+html body .sb-lesson-state{display:none!important}
+html body .sb-lesson-title{font-size:.9rem!important;font-weight:500;color:#33475a}
+html body .sb-lesson-time{font-size:.75rem!important;color:#8796a5!important}
+
+/* Home menu in the sidebar */
+html body nav.sidebar #sb-list a{border-radius:10px!important;font-size:.95rem}
+html body nav.sidebar #sb-list a .num{background:#f2f5f8!important;color:var(--a-muted)!important;border-radius:50%!important}
+html body nav.sidebar #sb-list a[aria-current="page"]{background:var(--a-mint)!important;box-shadow:none!important;color:var(--a-ink)!important}
+html body nav.sidebar #sb-list a[aria-current="page"] .num{background:var(--a-teal)!important;color:#fff!important}
+html body nav.sidebar .navhead{text-transform:none!important;letter-spacing:0!important;font-size:.82rem!important;color:#8796a5!important}
+html body nav.sidebar .sb-start a{background:var(--a-coral)!important;border-radius:999px!important;justify-content:center}
+
+/* Centred reading column */
+html body main{max-width:none!important;padding:2rem 3rem 4rem!important}
+html body .module{max-width:860px;margin:0 auto}
+html body #home{max-width:1060px}
+
+/* Lesson bar and lesson read as one card */
+html body .ls-bar{top:61px!important;background:#fff!important;border-radius:18px 18px 0 0!important;box-shadow:none!important;margin:0!important;padding:1.1rem 2.25rem .95rem!important;border-bottom:1px solid #edf1f4}
+html body .ls-pos{font-size:.9rem!important;color:var(--a-muted)!important}
+html body .ls-pos .ls-mod{color:var(--a-teal)!important;font-weight:600}
+html body .ls-pos strong{color:var(--a-ink)}
+html body .ls-total{display:none}
+html body .ls-tb,html body .ls-menu-btn{border:1px solid var(--a-line)!important;background:#fff!important}
+html body .ls-steps{gap:6px!important;margin-top:.7rem!important}
+html body .ls-seg span{height:5px!important;background:#e6ecf0!important}
+html body .ls-seg.done span{background:var(--a-teal)!important}
+html body .ls-seg.cur span{background:var(--a-ink)!important}
+html body .lesson{border-radius:0 0 18px 18px!important;box-shadow:0 1px 2px rgba(27,43,58,.05),0 12px 32px -18px rgba(27,43,58,.18)!important;padding:2rem 2.25rem 2.25rem!important}
+html body .lesson .ls-h{font-size:1.95rem!important;margin:.1rem 0 1rem!important;letter-spacing:-.01em}
+html body .lesson p{line-height:1.7}
+
+/* Numbered points: plain numbers on a line, not tiles */
+html body .sd-list li{border:0!important;background:transparent!important;box-shadow:none!important;padding:.55rem 0!important}
+html body .sd-list .sd-n{background:var(--a-mint)!important;color:var(--a-teal)!important}
+
+/* Key facts: one ruled strip instead of six tinted boxes */
+html body .module .glance{gap:0!important;border-top:1px solid var(--a-line);border-bottom:1px solid var(--a-line);margin:1.4rem 0!important}
+html body .module .gl{background:transparent!important;border:0!important;border-radius:0!important;padding:.8rem 1rem!important;border-left:1px solid var(--a-line)!important}
+html body .module .gl:nth-child(3n+1){border-left:0!important;padding-left:0!important}
+html body .module .gl:nth-child(n+4){border-top:1px solid var(--a-line)!important}
+html body .module .gl dt{text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important;font-weight:500!important}
+html body .module .gl dd{font-size:1rem!important}
+html body .gst-note{background:#fff8ea!important;border-radius:0 12px 12px 0!important}
+
+/* Product ladder: lighter rules */
+html body .mph-row{border-left-width:3px!important}
+
+/* Home */
+html body .hero{background:#fff!important;color:var(--a-ink)!important;box-shadow:0 1px 2px rgba(27,43,58,.05),0 12px 32px -18px rgba(27,43,58,.18)!important;border-radius:22px!important;padding:2.4rem!important;grid-template-columns:1.15fr 1fr!important;gap:2.4rem!important}
+html body .hero h1{color:var(--a-ink)!important;font-size:2.5rem!important;letter-spacing:-.015em}
+html body .hero p{color:#3d5062!important}
+html body .hero p strong{color:var(--a-ink)}
+html body .hero img{border-radius:18px!important}
+html body .hero .ag-scope-mini{background:transparent!important;border:0!important;border-left:3px solid #e2b04a!important;border-radius:0!important;padding:.1rem 0 .1rem .9rem!important;color:var(--a-muted)!important;font-size:.9rem}
+html body .hero .ag-scope-mini strong{color:var(--a-ink)!important}
+html body .hero .btn{border-radius:999px!important}
+html body .hero .btn:not(.secondary){background:var(--a-coral)!important;border-color:var(--a-coral)!important}
+html body .hero .btn.secondary{background:#fff!important;border:1.5px solid var(--a-line)!important;color:var(--a-ink)!important}
+html body .kicker{text-transform:none!important;letter-spacing:0!important;font-size:.9rem!important}
+html body #home .ws-promo{border-left:0!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(27,43,58,.05),0 12px 32px -18px rgba(27,43,58,.18)!important;padding:2rem 2.4rem!important}
+html body #home .ws-promo .btn{border-radius:999px!important}
+html body .hm-gk{text-transform:none!important;letter-spacing:0!important}
+html body .hm-grp .mcard{border:0!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(27,43,58,.05),0 10px 26px -18px rgba(27,43,58,.2)!important}
+html body .hm-grp .mcard .mc-n{border-radius:50%!important;background:#fff!important;color:var(--a-teal)!important;box-shadow:0 0 0 2px var(--a-mint)!important}

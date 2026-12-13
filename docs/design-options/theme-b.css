@@ -1,0 +1,120 @@
+/* Design B: Route map. The course is a transit line: every module has its own line colour, lessons are
+   stations, and the colour tells you where you are. Dark navy frame (top bar + sidebar), light reading area.
+   Mock-up only: loaded on top of css/styles.css to take screenshots. */
+:root{
+  --b-navy:#13233a; --b-navy2:#1c3150; --b-page:#f3f5f9; --b-ink:#182a3d; --b-muted:#5d6d80; --b-coral:#d2553a;
+  --c1:#0e8a7e; --c2:#2f6fd0; --c3:#d2553a; --c4:#2e9150; --c5:#7a4fd0; --c6:#b26f00;
+  --c7:#c8372d; --c8:#128aa6; --c9:#a6489c; --c10:#3f5bc0; --c11:#5e7f2a;
+  --mc:var(--c1);
+}
+html:has(#m1.active){--mc:var(--c1)} html:has(#m2.active){--mc:var(--c2)}
+html:has(:is(#m3,#ag,#dx,#sim,#sp).active){--mc:var(--c3)} html:has(#m4.active){--mc:var(--c4)}
+html:has(#m5.active){--mc:var(--c5)} html:has(#m6.active){--mc:var(--c6)} html:has(#m7.active){--mc:var(--c7)}
+html:has(#m8.active){--mc:var(--c8)} html:has(#m9.active){--mc:var(--c9)} html:has(#m10.active){--mc:var(--c10)}
+html:has(#m11.active){--mc:var(--c11)}
+
+html body{background:var(--b-page)!important;color:var(--b-ink)}
+
+/* Dark frame */
+html body .topbar{background:var(--b-navy)!important;box-shadow:none!important;padding:.7rem 1.3rem!important}
+html body .ss-box{border-radius:999px!important;background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)!important}
+html body .progress-pill{background:rgba(255,255,255,.08)!important}
+html body .progress-pill .bar span{background:var(--mc)!important}
+html body nav.sidebar{background:var(--b-navy)!important;border:0!important;box-shadow:none!important;color:#dfe7f1;padding:1rem 1rem 2rem!important}
+html body .sb-toggle{background:transparent!important;border:0!important;box-shadow:none!important;color:#9fb1c7!important}
+html body .sb-toggle .sb-ico{background:rgba(255,255,255,.08)!important;color:#cfdae7!important}
+html body .sb-context-back:not(.sb-context-start){background:transparent!important;border:0!important;box-shadow:none!important;color:#b8c6d8!important;padding:.35rem .25rem!important}
+html body .sb-context-back:not(.sb-context-start) .sb-back-ic{background:rgba(255,255,255,.08)!important;color:#dfe7f1!important}
+html body .sb-context-start{background:var(--b-coral)!important;border:0!important;border-radius:12px!important}
+html body .sb-context-head{background:transparent!important;border:0!important;box-shadow:none!important;padding:.9rem .25rem .4rem!important;grid-template-columns:52px minmax(0,1fr)!important;align-items:center!important}
+html body .sb-context-head .sb-context-num{width:52px!important;height:52px!important;border-radius:50%!important;background:var(--mc)!important;font-size:1.45rem!important;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+html body .sb-context-kicker{color:#9fb1c7!important;text-transform:none!important;letter-spacing:0!important;font-size:.82rem!important;font-weight:500!important}
+html body .sb-context-title{color:#fff!important;font-size:1.08rem!important}
+html body .sb-context-progress{color:#9fb1c7!important}
+html body .sb-context-rule{display:none!important}
+
+/* Lessons as stations on the module's line */
+html body .sb-context-list{position:relative;gap:0!important;margin-top:.5rem!important}
+html body .sb-context-list::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:4px;border-radius:4px;background:var(--mc)}
+html body .sb-context-list button{grid-template-columns:30px minmax(0,1fr) auto!important;background:transparent!important;box-shadow:none!important;min-height:40px!important;padding:.35rem .4rem!important;color:#cfdae7!important}
+html body .sb-context-list button:hover{background:rgba(255,255,255,.06)!important}
+html body .sb-context-list .sb-lesson-num{position:relative;z-index:1;justify-self:center;width:16px!important;height:16px!important;border-radius:50%!important;font-size:0!important;background:var(--b-navy)!important;border:3px solid var(--mc)!important}
+html body .sb-context-list button.done .sb-lesson-num{background:var(--mc)!important;border-color:var(--mc)!important}
+html body .sb-context-list button[aria-current="step"]{background:rgba(255,255,255,.08)!important}
+html body .sb-context-list button[aria-current="step"] .sb-lesson-num{width:26px!important;height:26px!important;background:#fff!important;border:6px solid var(--mc)!important}
+html body .sb-lesson-title{color:#cfdae7!important;font-size:.9rem!important;font-weight:500}
+html body .sb-context-list button[aria-current="step"] .sb-lesson-title{color:#fff!important;font-weight:600}
+html body .sb-lesson-state{display:none!important}
+html body .sb-lesson-time{color:#7f93ab!important;font-size:.75rem!important}
+html body nav.sidebar>.cl-progress{color:#7f93ab!important}
+html body nav.sidebar>.cl-progress strong{color:#b8c6d8}
+
+/* Home menu: each module number is a coloured station */
+html body nav.sidebar #sb-list a{color:#dfe7f1!important;border-radius:10px!important}
+html body nav.sidebar #sb-list a:hover{background:rgba(255,255,255,.06)!important}
+html body nav.sidebar #sb-list a .num{border-radius:50%!important;color:#fff!important;background:rgba(255,255,255,.1)!important}
+html body nav.sidebar #sb-list a[aria-current="page"]{background:rgba(255,255,255,.1)!important;box-shadow:none!important}
+html body nav.sidebar #sb-list a[aria-current="page"] .num{background:var(--c1)!important}
+html body nav.sidebar #sb-list a[href="#m1"] .num{background:var(--c1)!important} html body nav.sidebar #sb-list a[href="#m2"] .num{background:var(--c2)!important}
+html body nav.sidebar #sb-list a[href="#m3"] .num{background:var(--c3)!important} html body nav.sidebar #sb-list a[href="#m4"] .num{background:var(--c4)!important}
+html body nav.sidebar #sb-list a[href="#m5"] .num{background:var(--c5)!important} html body nav.sidebar #sb-list a[href="#m6"] .num{background:var(--c6)!important}
+html body nav.sidebar #sb-list a[href="#m7"] .num{background:var(--c7)!important} html body nav.sidebar #sb-list a[href="#m8"] .num{background:var(--c8)!important}
+html body nav.sidebar #sb-list a[href="#m9"] .num{background:var(--c9)!important} html body nav.sidebar #sb-list a[href="#m10"] .num{background:var(--c10)!important}
+html body nav.sidebar #sb-list a[href="#m11"] .num{background:var(--c11)!important}
+html body nav.sidebar .navhead{color:#7f93ab!important;text-transform:none!important;letter-spacing:0!important;font-size:.82rem!important;border-color:rgba(255,255,255,.1)!important}
+html body nav.sidebar .sb-start a{background:var(--b-coral)!important;color:#fff!important}
+html body nav.sidebar .sb-start a .num{background:rgba(255,255,255,.2)!important}
+
+/* Reading area */
+html body main{max-width:1180px!important;padding:1.6rem 2.4rem 4rem!important}
+
+/* The lesson bar becomes the module banner, with lessons as stations */
+html body .ls-bar{top:62px!important;background:var(--mc)!important;color:#fff;border-radius:22px!important;box-shadow:0 14px 30px -18px color-mix(in srgb,var(--mc) 80%,#000)!important;padding:1.2rem 1.7rem 1.35rem!important;margin:0 0 1.1rem!important}
+html body .ls-pos{color:rgba(255,255,255,.88)!important;font-size:.95rem!important}
+html body .ls-pos .ls-mod{display:inline-block;background:rgba(255,255,255,.2);color:#fff!important;font-weight:600;border-radius:999px;padding:.1rem .65rem;margin-right:.2rem}
+html body .ls-pos strong{color:#fff}
+html body .ls-total{display:none}
+html body .ls-tb,html body .ls-menu-btn{background:rgba(255,255,255,.16)!important;border:0!important;color:#fff!important}
+html body .ls-tb:hover,html body .ls-menu-btn:hover{background:rgba(255,255,255,.28)!important}
+html body .ls-steps{position:relative;display:flex;justify-content:space-between;gap:0!important;margin:1rem .3rem .1rem!important}
+html body .ls-steps::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(255,255,255,.35)}
+html body .ls-seg{position:relative;z-index:1;flex:0 0 auto!important;width:22px;height:22px;padding:0!important;margin:0!important;display:grid;place-items:center}
+html body .ls-seg span{width:14px!important;height:14px!important;margin:0!important;border-radius:50%!important;background:var(--mc)!important;box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+html body .ls-seg.done span{background:#fff!important;box-shadow:0 0 0 3px #fff}
+html body .ls-seg.cur span{width:22px!important;height:22px!important;background:var(--mc)!important;box-shadow:0 0 0 5px #fff,0 0 0 9px rgba(255,255,255,.3)}
+
+html body .lesson{border-radius:22px!important;box-shadow:0 1px 2px rgba(19,35,58,.06),0 10px 28px -20px rgba(19,35,58,.3)!important;padding:2rem 2.4rem!important}
+html body .lesson .ls-h{font-size:1.9rem!important;margin-top:0!important}
+html body .sd-list li{background:transparent!important;border:0!important;box-shadow:none!important}
+html body .sd-list .sd-n{background:var(--mc)!important;color:#fff!important;border-radius:50%!important}
+html body .module .glance{gap:.7rem!important}
+html body .module .gl{background:#fff!important;border:1px solid #e3e8f0!important;border-top:4px solid #c7d1de!important;border-radius:12px!important;padding:.7rem .9rem!important}
+html body .module .gl-fast,html body .module .gl-nocd{border-top-color:#2e9150!important}
+html body .module .gl-cd{border-top-color:#c8372d!important}
+html body .module .gl-dur{border-top-color:var(--mc)!important}
+html body .module .gl dt{text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important;font-weight:500!important}
+
+/* Home: navy hero with the eleven line colours along its foot */
+html body .hero{position:relative;overflow:hidden;background:var(--b-navy)!important;border-radius:26px!important;padding:2.4rem 2.4rem 3rem!important;box-shadow:none!important}
+html body .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--c1) 0 9.09%,var(--c2) 0 18.18%,var(--c3) 0 27.27%,var(--c4) 0 36.36%,var(--c5) 0 45.45%,var(--c6) 0 54.54%,var(--c7) 0 63.63%,var(--c8) 0 72.72%,var(--c9) 0 81.81%,var(--c10) 0 90.9%,var(--c11) 0)}
+html body .hero h1{font-size:2.6rem!important;letter-spacing:-.015em}
+html body .hero .ag-scope-mini{background:rgba(255,255,255,.08)!important;border:0!important;border-radius:12px!important;color:#dfe7f1!important}
+html body .hero .ag-scope-mini strong{color:#fff!important}
+html body .hero .btn{border-radius:12px!important}
+html body .hero .btn.coral{background:var(--b-coral)!important;border-color:var(--b-coral)!important}
+html body .hero img{border-radius:18px!important}
+html body .kicker{text-transform:none!important;letter-spacing:0!important;font-size:.9rem!important}
+html body #home .ws-promo{border-left:0!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(19,35,58,.06),0 10px 28px -20px rgba(19,35,58,.3)!important;position:relative;padding-left:2.4rem!important}
+html body #home .ws-promo::before{content:"";position:absolute;left:0;top:1.2rem;bottom:1.2rem;width:6px;border-radius:0 6px 6px 0;background:var(--b-coral)}
+html body .hm-gk{text-transform:none!important;letter-spacing:0!important}
+html body .hm-grp .mcard{border:0!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(19,35,58,.06),0 10px 28px -20px rgba(19,35,58,.3)!important}
+html body .hm-grp .mcard .mc-n{border-radius:50%!important;min-width:40px!important;height:40px!important;top:-21px!important;font-size:1rem!important;box-shadow:0 0 0 4px #fff!important}
+html body .mcard[href="#m1"]{--mc:var(--c1)} html body .mcard[href="#m2"]{--mc:var(--c2)} html body .mcard[href="#m3"]{--mc:var(--c3)}
+html body .mcard[href="#m4"]{--mc:var(--c4)} html body .mcard[href="#m5"]{--mc:var(--c5)} html body .mcard[href="#m6"]{--mc:var(--c6)}
+html body .mcard[href="#m7"]{--mc:var(--c7)} html body .mcard[href="#m8"]{--mc:var(--c8)} html body .mcard[href="#m9"]{--mc:var(--c9)}
+html body .mcard[href="#m10"]{--mc:var(--c10)} html body .mcard[href="#m11"]{--mc:var(--c11)}
+html body .hm-grp .mcard .mc-n{background:var(--mc)!important}
+html body .hm-grp .mcard picture{border-bottom:5px solid var(--mc)}
+
+/* Reading area colour behind the cards */
+html body .layout{background:var(--b-page)!important}

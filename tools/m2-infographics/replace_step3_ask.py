@@ -1,0 +1,117 @@
+"""Replace m2-models step 3 with uploaded Brown clusters detail board."""
+from __future__ import annotations
+
+import re
+import shutil
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageEnhance, ImageFilter
+
+ROOT = Path(r"C:\Users\Owner\OneDrive\Desktop\ADHD-Learning")
+SRC = Path(
+    r"C:\Users\Owner\.cursor\projects\c-Users-Owner-OneDrive-Desktop-ADHD-Learning"
+    r"\assets\image-9973ae75-f6aa-4c03-9eb7-eb7a543e70e9.jpg"
+)
+ASSETS = SRC.parent
+OUT = ROOT / "images"
+STEM = "m2-models-3-ask"
+V = 12
+TITLE = "Brown’s six clusters in detail"
+ALT = (
+    "Infographic step 3 of 10: Brown’s six clusters in detail — Activation, Focus, "
+    "Effort, Emotion, Memory and Action with what you hear, differentials, ask this "
+    "and why it matters for treatment."
+)
+
+
+def upscale(im: Image.Image, width: int) -> Image.Image:
+    w, h = im.size
+    if w == width:
+        return im.convert("RGB")
+    nh = int(round(h * (width / float(w))))
+    arr = np.array(im.convert("RGB"))
+    cur, cw = arr, w
+    while cw * 2 < width:
+        nw = cw * 2
+        nh2 = int(round(h * (nw / float(w))))
+        cur = cv2.resize(cur, (nw, nh2), interpolation=cv2.INTER_LANCZOS4)
+        cw = nw
+    cur = cv2.resize(cur, (width, nh), interpolation=cv2.INTER_LANCZOS4)
+    out = Image.fromarray(cur)
+    out = out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=130, threshold=2))
+    return ImageEnhance.Sharpness(out).enhance(1.06)
+
+
+def main():
+    if not SRC.exists():
+        raise SystemExit(f"missing {SRC}")
+    shutil.copy2(SRC, ASSETS / "m2-models-3-ask-upload-master.jpg")
+    master = Image.open(SRC).convert("RGB")
+    print("source", master.size)
+
+    full = upscale(master, 4096)
+    full.save(OUT / f"{STEM}-full.webp", "WEBP", quality=90, method=6)
+    full.save(OUT / f"{STEM}-full.jpg", "JPEG", quality=93, optimize=True, progressive=True)
+    full.save(OUT / f"{STEM}-4k.png", "PNG", optimize=True)
+    print("full", full.size)
+
+    sizes = {}
+    for w in (2160, 1080):
+        im = upscale(master, w)
+        im.save(OUT / f"{STEM}-{w}.jpg", "JPEG", quality=93, optimize=True, progressive=True)
+        im.save(OUT / f"{STEM}-{w}.webp", "WEBP", quality=90, method=6)
+        sizes[w] = im.size
+        print(w, im.size)
+
+    iw, ih = sizes[1080]
+    index = ROOT / "index.html"
+    t = index.read_text(encoding="utf-8")
+    t = re.sub(
+        rf'({STEM}-(?:full|1080|2160)\.(?:webp|jpg))\?v=\d+',
+        rf"\1?v={V}",
+        t,
+    )
+    t = re.sub(
+        r'(<span class="gst-k">Picture 3 of 10</span><h4>)[^<]*(</h4>)',
+        rf"\1{TITLE}\2",
+        t,
+        count=1,
+    )
+    t = re.sub(
+        rf'(aria-label="Open full size: )[^"]*("(?=[^>]*>\s*<picture>\s*<source[^>]*{STEM}))',
+        rf"\1{TITLE}\2",
+        t,
+        count=1,
+    )
+    t = re.sub(
+        rf'(images/{STEM}-2160\.jpg\?v={V}"[^>]*alt=")[^"]*(")',
+        rf"\1{ALT}\2",
+        t,
+        count=1,
+    )
+    t = re.sub(
+        rf'(images/{STEM}-2160\.jpg\?v={V}"[^>]*width=")(\d+)(" height=")(\d+)',
+        rf"\g<1>{iw}\g<3>{ih}",
+        t,
+        count=1,
+    )
+    t = re.sub(
+        r'(data-i="2"[^>]*>\s*<b>3</b><span>)Ask(</span>)',
+        r"\1Detail\2",
+        t,
+        count=1,
+    )
+    t = re.sub(
+        r'css/styles\.css\?v=[^"]+',
+        f"css/styles.css?v=20261120-ask{V}",
+        t,
+        count=1,
+    )
+    index.write_text(t, encoding="utf-8")
+    print("patched step 3 -> Brown detail, v=", V)
+
+
+if __name__ == "__main__":
+    main()

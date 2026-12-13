@@ -1,0 +1,112 @@
+/* Design C: Focus. A dark, low-glare study mode: the menu folds to a slim rail, the lesson sits alone in a
+   centred column, and key terms are marked with a highlighter stroke, the way you would mark a textbook.
+   Mock-up only: loaded on top of css/styles.css (with html.sb-collapsed) to take screenshots. */
+:root{
+  --c-bg:#0f1c2b; --c-surface:#162a3f; --c-raise:#1d3550; --c-line:#29435f;
+  --c-text:#dfe8f2; --c-white:#f5f9fc; --c-muted:#9db0c6; --c-mint:#62d6bf; --c-mark:#ffd45c; --c-coral:#ff8a6e;
+}
+html body{background:var(--c-bg)!important;color:var(--c-text)!important}
+html body .layout,html body main{background:transparent!important}
+html body h1,html body h2,html body h3,html body h4{color:var(--c-white)!important}
+
+/* Top bar: quiet, same colour as the page */
+html body .topbar{background:var(--c-bg)!important;box-shadow:none!important;border-bottom:1px solid var(--c-line)}
+html body .ss-box{background:var(--c-surface)!important;border:1px solid var(--c-line)!important;border-radius:999px!important}
+html body .ss-in::placeholder{color:var(--c-muted)!important}
+html body .progress-pill{background:transparent!important;color:var(--c-muted)!important}
+html body .progress-pill .bar{background:var(--c-line)!important}
+html body .progress-pill .bar span{background:var(--c-mint)!important}
+
+/* Slim rail */
+html body nav.sidebar{background:var(--c-bg)!important;border-right:1px solid var(--c-line)!important;box-shadow:none!important}
+html body .sb-toggle{background:transparent!important;border:0!important;box-shadow:none!important}
+html body .sb-toggle .sb-ico{background:var(--c-surface)!important;color:var(--c-muted)!important}
+html body .sb-context-back{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--c-muted)!important}
+html body .sb-context-back .sb-back-ic{color:var(--c-muted)!important;background:transparent!important}
+html body .sb-context-start .sb-back-ic{background:var(--c-coral)!important;color:#1b1410!important;border-radius:10px!important;width:32px;height:32px}
+html body .sb-context-head .sb-context-num{background:var(--c-mint)!important;color:#0f1c2b!important;border-radius:50%!important}
+html body .sb-context-rule{background:var(--c-line)!important}
+html body .sb-context-list button{background:transparent!important;color:var(--c-muted)!important}
+html body .sb-context-list .sb-lesson-num{background:transparent!important;color:var(--c-muted)!important;border:1.5px solid var(--c-line)!important;border-radius:50%!important;width:28px!important;height:28px!important;display:grid;place-items:center;font-size:.78rem!important}
+html body .sb-context-list button.done .sb-lesson-num{border-color:var(--c-mint)!important;color:var(--c-mint)!important}
+html body .sb-context-list button[aria-current="step"]{background:transparent!important}
+html body .sb-context-list button[aria-current="step"] .sb-lesson-num{background:var(--c-mint)!important;border-color:var(--c-mint)!important;color:#0f1c2b!important}
+html body nav.sidebar>.cl-progress{display:none!important}
+html body nav.sidebar #sb-list a{color:var(--c-text)!important}
+html body nav.sidebar #sb-list a .num{background:transparent!important;color:var(--c-muted)!important;border:1.5px solid var(--c-line);border-radius:50%!important}
+html body nav.sidebar #sb-list a[aria-current="page"]{background:transparent!important}
+html body nav.sidebar #sb-list a[aria-current="page"] .num{background:var(--c-mint)!important;color:#0f1c2b!important;border-color:var(--c-mint)}
+html body nav.sidebar #sb-list .sb-start a .num{background:var(--c-coral)!important;color:#1b1410!important;border-color:var(--c-coral)}
+html body nav.sidebar .navhead{background:var(--c-line)!important}
+
+/* One centred column */
+html body main{max-width:none!important;padding:2.2rem 3rem 5rem!important}
+html body .module{max-width:780px;margin:0 auto}
+html body #home{max-width:980px}
+
+/* Lesson bar: a slim line above the page, not a box */
+html body .ls-bar{top:61px!important;background:var(--c-bg)!important;box-shadow:none!important;border-radius:0!important;padding:.8rem 0 1rem!important;margin:0 0 .6rem!important}
+html body .ls-pos{color:var(--c-muted)!important;font-size:.9rem!important}
+html body .ls-pos .ls-mod{color:var(--c-mint)!important}
+html body .ls-pos strong{color:var(--c-white)!important}
+html body .ls-total{display:none}
+html body .ls-tb,html body .ls-menu-btn{background:transparent!important;border:1px solid var(--c-line)!important;color:var(--c-text)!important}
+html body .ls-seg span{height:4px!important;background:var(--c-line)!important}
+html body .ls-seg.done span{background:var(--c-mint)!important}
+html body .ls-seg.cur span{background:var(--c-white)!important}
+
+/* The page */
+html body .lesson{background:var(--c-surface)!important;border-radius:24px!important;box-shadow:none!important;padding:2.6rem 3rem 3rem!important;color:var(--c-text)!important}
+html body .lesson .ls-h{font-size:2.15rem!important;line-height:1.2!important;margin:0 0 1.1rem!important}
+html body .lesson p,html body .lesson li,html body .lesson dd{color:var(--c-text)}
+html body .lesson p{font-size:1.04rem;line-height:1.75}
+/* The memorable thing: key terms carry a highlighter stroke */
+html body .lesson strong,html body .hero strong{color:var(--c-white)!important;font-weight:600;background:linear-gradient(transparent 34%,rgba(255,212,92,.30) 34%,rgba(255,212,92,.30) 94%,transparent 94%);border-radius:3px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+html body .sd-list li{background:transparent!important;border:0!important;box-shadow:none!important}
+html body .sd-list b{color:var(--c-white)!important}
+html body .sd-list .sd-n{background:transparent!important;color:var(--c-mint)!important;border:2px solid var(--c-mint)!important;border-radius:50%!important}
+html body .gst-note{background:rgba(255,212,92,.08)!important;border-left-color:var(--c-mark)!important;color:var(--c-text)!important}
+html body .gst-note b{color:var(--c-mark)!important}
+html body .gst-note strong{background:none!important}
+html body .gst-note::before{background:var(--c-mark)!important;color:#1b1410!important}
+html body .module .glance{gap:0!important;border-top:1px solid var(--c-line);margin:1.4rem 0!important}
+html body .module .gl{background:transparent!important;border:0!important;border-bottom:1px solid var(--c-line)!important;border-radius:0!important;padding:.75rem .2rem!important;display:grid;grid-template-columns:8.5rem 1fr;align-items:baseline}
+html body .module .glance{grid-template-columns:1fr 1fr!important;column-gap:2rem!important}
+html body .module .gl dt{color:var(--c-muted)!important;text-transform:none!important;letter-spacing:0!important;font-size:.85rem!important;font-weight:500!important}
+html body .module .gl dd{color:var(--c-white)!important;margin:0!important}
+html body .module .gl-fast dd,html body .module .gl-nocd dd{color:#86e3aa!important}
+html body .module .gl-cd dd{color:#ff9a8f!important}
+
+/* Product ladder on dark */
+html body .mph-rows,html body .mph-row{border-color:var(--c-line)!important}
+html body .mph-rt b,html body .mph-b span{color:var(--c-white)!important}
+html body .mph-rt small,html body .mph-dl,html body .mph-sl,html body .mph-b small,html body .mph-key{color:var(--c-muted)!important}
+html body .mph-day{background:var(--c-line)!important}
+html body .mph-b{background:var(--c-raise)!important;border-color:var(--c-line)!important}
+html body .mph-b.cur{background:var(--gc)!important;border-color:var(--gc)!important}
+html body .mph-r-ir{--gc:#ff8a6e!important} html body .mph-r-8{--gc:#7fb0ff!important} html body .mph-r-12{--gc:#62d6bf!important}
+
+/* Home */
+html body .hero{background:var(--c-surface)!important;box-shadow:none!important;border-radius:26px!important;padding:2.6rem!important}
+html body .hero h1{font-size:2.6rem!important;letter-spacing:-.015em}
+html body .hero p{color:var(--c-text)!important}
+html body .hero img{border-radius:20px!important;opacity:.92}
+html body .hero .ag-scope-mini{background:transparent!important;border:0!important;border-left:3px solid var(--c-mark)!important;border-radius:0!important;color:var(--c-muted)!important;padding:.1rem 0 .1rem .9rem!important}
+html body .hero .ag-scope-mini strong{background:none!important}
+html body .btn{border-radius:999px!important}
+html body .btn:not(.secondary){background:var(--c-mint)!important;color:#0f1c2b!important;font-weight:600!important}
+html body .btn.coral{background:var(--c-coral)!important;color:#1b1410!important}
+html body .btn.secondary{background:transparent!important;color:var(--c-text)!important;border:1.5px solid var(--c-line)!important}
+html body .hm-prog{color:var(--c-muted)!important}
+html body .hm-prog .bar{background:var(--c-line)!important}
+html body .card,html body #home .ws-promo{background:var(--c-surface)!important;box-shadow:none!important;border-left:0!important;border-radius:24px!important;color:var(--c-text)!important}
+html body #home .ws-promo{padding:2.2rem 2.6rem!important}
+html body .kicker{color:var(--c-coral)!important;text-transform:none!important;letter-spacing:0!important;font-size:.9rem!important}
+html body .hm-gk{color:var(--c-coral)!important;text-transform:none!important;letter-spacing:0!important}
+html body .hm-gh p{color:var(--c-muted)!important}
+html body .hm-gc{background:var(--c-surface)!important;color:var(--c-mint)!important}
+html body .hm-grp .mcard{background:var(--c-surface)!important;box-shadow:none!important;border:1px solid var(--c-line)!important;border-radius:18px!important}
+html body .hm-grp .mcard .mc-p{color:var(--c-muted)!important}
+html body .hm-grp .mcard .mc-meta,html body .hm-grp .mcard .st{color:var(--c-text)!important}
+html body .hm-grp .mcard .mc-n{background:var(--c-mint)!important;color:#0f1c2b!important;border-radius:50%!important;box-shadow:0 0 0 4px var(--c-surface)!important}
