@@ -119,7 +119,7 @@
     $$('nav.sidebar a').forEach(function(a){ var n=a.querySelector('.num'); if(!a.title) a.title=a.textContent.slice(n?n.textContent.length:0).trim(); });
     function sync(){ var col=root.classList.contains('sb-collapsed'); var lbl=col?'Expand menu':'Collapse menu';
       tg.setAttribute('aria-expanded', col?'false':'true'); tg.setAttribute('aria-label', lbl); tg.title=lbl+' (shortcut: [ )';
-      tg.querySelector('.sb-ico').innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(col?'<path d="M6 6l6 6-6 6M13 6l6 6-6 6"/>':'<path d="M18 6l-6 6 6 6M11 6l-6 6 6 6"/>')+'</svg>'; tg.querySelector('.sb-lbl').textContent=lbl; }
+      tg.querySelector('.sb-ico').innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'+(col?'<path d="m14 9 3 3-3 3M12 12h5"/>':'<path d="m16 9-3 3 3 3M13 12h5"/>')+'</svg>'; tg.querySelector('.sb-lbl').textContent=lbl; }
     function set(col){ root.classList.toggle('sb-collapsed', col); try{ localStorage.setItem(KEY, col?'1':'0'); }catch(e){} sync();
       setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 300); }
     tg.addEventListener('click', function(){ set(!root.classList.contains('sb-collapsed')); });
@@ -161,6 +161,31 @@
      Markup: <div class="lessons" data-lessons="<moduleId>"> <section class="lesson" data-title data-min>…</section> … </div>
      Remembers the last lesson and which lessons were finished (state.lessons). */
   state.lessons = state.lessons || {};
+  /* One-time move of saved lesson ticks (9 Nov 2026). Ticks are saved by position, and lessons were added to m1, m2 and
+     ag and moved from m2 to m5. Each old position is matched to its lesson title (the order on the live site before
+     that date), then to the lesson's new module and position. */
+  (function(){
+    var LAYOUT = '20261109';
+    if(state.layout === LAYOUT) return;
+    var OLD = {
+      m1:['What ADHD is','The 18 symptoms','The diagnostic rules','How a diagnosis is made','Try it: does it meet the threshold?','Recording the diagnosis','Beyond the 18 symptoms','How common it is and why it matters','Who gets missed','Recap and practise'],
+      m2:['What causes ADHD','The ADHD brain','Dopamine and noradrenaline: what they do','The key players: transporters and receptors','From synapse to side effects','Try it: finding the right dose','Methylphenidate','Amfetamines: dexamfetamine and lisdexamfetamine','Atomoxetine','Guanfacine','From mechanism to practice','Recap and practise'],
+      m5:['The five medicines at a glance','Methylphenidate: doses by product','Release profiles and brands','Fitting the dose to the day','Amfetamines: lisdexamfetamine and dexamfetamine','Non-stimulants: atomoxetine and guanfacine','Before you prescribe: contraindications','Titration: the method','Switching, stopping and controlled drug rules','Recap and practise'],
+      ag:['The assessment at a glance','Work through the 19 steps','Recap and practise']
+    };
+    var RENAMED = {'Methylphenidate':'Methylphenidate: how it works','Amfetamines: dexamfetamine and lisdexamfetamine':'Amfetamines: lisdexamfetamine and dexamfetamine',
+      'From mechanism to practice':'The five medicines at a glance','Non-stimulants: atomoxetine and guanfacine':'Atomoxetine'};
+    var where = {};
+    $$('[data-lessons]').forEach(function(box){ var key = box.dataset.lessons;
+      $$('.lesson', box).forEach(function(l,i){ var t = l.dataset.title; where[t === 'Recap and practise' ? key+'|recap' : t] = {key:key, i:i}; }); });
+    var ticks = [];
+    Object.keys(OLD).forEach(function(key){ var rec = state.lessons[key]; if(!rec) return;
+      Object.keys(rec.done || {}).forEach(function(i){ if(rec.done[i] && OLD[key][+i]) ticks.push([key, RENAMED[OLD[key][+i]] || OLD[key][+i]]); });
+      rec.done = {}; rec.at = -1; });
+    ticks.forEach(function(t){ var w = where[t[1] === 'Recap and practise' ? t[0]+'|recap' : t[1]]; if(!w) return;
+      var r = state.lessons[w.key] = state.lessons[w.key] || {at:-1, done:{}}; r.done = r.done || {}; r.done[w.i] = true; });
+    state.layout = LAYOUT; save();
+  })();
   var lessonSets = [];
   $$('[data-lessons]').forEach(function(box){
     var key = box.dataset.lessons, ls = $$('.lesson', box), n = ls.length; if(!n) return;
@@ -222,11 +247,43 @@
     document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !mlist.hidden){ menuOpen(false); mbtn.focus(); } });
     items.forEach(function(b){ b.addEventListener('click', function(){ menuOpen(false); go(+b.dataset.i, true); }); });
     steps.forEach(function(b){ b.addEventListener('click', function(){ menuOpen(false); go(+b.dataset.i, true); }); });
-    prev.addEventListener('click', function(){ go(cur-1, true); });
-    tprev.addEventListener('click', function(){ menuOpen(false); go(cur-1, true); });
-    tnext.addEventListener('click', function(){ menuOpen(false); if(cur===n-1){ finish(cur); save(); paint(); toAfter(); return; } go(cur+1, true); });
-    next.addEventListener('click', function(){ if(cur===n-1){ finish(cur); save(); paint(); toAfter(); return; } go(cur+1, true); });
-    lessonSets.push({box:box, ls:ls, go:go, key:key, rec:rec, mod:modId, paint:paint});
+    /* If this lesson has a picture gallery (.gst-gal), ‹ › step through its tabs first.
+       Prefer the gallery in the currently visible domain/panel when several are nested. */
+    function galleryInLesson(){
+      var l = ls[cur]; if(!l || cur<0) return null;
+      var gals = $$('.gst-gal[data-gst]', l);
+      if(!gals.length) gals = $$('[data-gst].gst-gal', l);
+      for(var i=0;i<gals.length;i++){ if(!gals[i].closest('[hidden]')) return gals[i]; }
+      return gals[0] || null;
+    }
+    function stepGallery(dir){
+      var gal = galleryInLesson(), api = gal && gal.__gst; if(!api) return false;
+      if(dir>0 && api.cur < api.len-1){ api.show(api.cur+1); return true; }
+      if(dir<0 && api.cur > 0){ api.show(api.cur-1); return true; }
+      return false;
+    }
+    function syncTopNavTitles(){
+      var gal = galleryInLesson(), api = gal && gal.__gst;
+      if(api && api.cur>0){
+        var pt = api.tabs[api.cur-1]; tprev.title = 'Previous: '+(pt.querySelector('span')||pt).textContent.trim();
+      } else {
+        tprev.title = cur===0 ? 'Back to the overview' : (cur>0 ? 'Previous: '+ls[cur-1].dataset.title : '');
+      }
+      if(api && api.cur < api.len-1){
+        var nt = api.tabs[api.cur+1]; tnext.title = 'Next: '+(nt.querySelector('span')||nt).textContent.trim();
+      } else {
+        tnext.title = cur<n-1 ? 'Next: '+ls[cur+1].dataset.title : (after ? afterLabel.replace(/ →$/,'') : 'Last lesson');
+      }
+      tprev.disabled = !(api && api.cur>0) && (cur===0 && !intro);
+      tnext.disabled = !(api && api.cur < api.len-1) && (cur===n-1 && !after);
+    }
+    var _go = go;
+    go = function(i, scroll){ _go(i, scroll); syncTopNavTitles(); };
+    prev.addEventListener('click', function(){ if(stepGallery(-1)){ syncTopNavTitles(); return; } go(cur-1, true); });
+    tprev.addEventListener('click', function(){ menuOpen(false); if(stepGallery(-1)){ syncTopNavTitles(); return; } go(cur-1, true); });
+    tnext.addEventListener('click', function(){ menuOpen(false); if(stepGallery(1)){ syncTopNavTitles(); return; } if(cur===n-1){ finish(cur); save(); paint(); toAfter(); return; } go(cur+1, true); });
+    next.addEventListener('click', function(){ if(stepGallery(1)){ syncTopNavTitles(); return; } if(cur===n-1){ finish(cur); save(); paint(); toAfter(); return; } go(cur+1, true); });
+    lessonSets.push({box:box, ls:ls, go:go, key:key, rec:rec, mod:modId, paint:paint, syncTopNavTitles:syncTopNavTitles});
     go(typeof rec.at==='number' ? rec.at : -1, false);
   });
   window.__lessonReveal = function(l){ lessonSets.forEach(function(set){ var i = set.ls.indexOf(l); if(i>=0) set.go(i, false); }); };
@@ -366,12 +423,15 @@
       if(go[0]) go[0].disabled = cur===0;
       if(go[1]){ go[1].disabled = cur===tabs.length-1; var nx = tabs[cur+1]; go[1].textContent = nx ? 'Next: '+(nx.querySelector('span')||nx).textContent.trim()+' →' : 'Done'; }
       if(focus) tabs[cur].focus();
+      /* keep the lesson ‹ › titles in sync when this gallery is in the current lesson */
+      lessonSets.forEach(function(s){ if(s.syncTopNavTitles) s.syncTopNavTitles(); });
     }
     tabs.forEach(function(t,i){
       t.addEventListener('click', function(){ show(i); });
       t.addEventListener('keydown', function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); show(cur+(e.key==='ArrowRight'?1:-1), true); } });
     });
     go.forEach(function(b){ b.addEventListener('click', function(){ show(cur + (+b.dataset.d)); }); });
+    box.__gst = { get cur(){ return cur; }, get len(){ return tabs.length; }, get tabs(){ return tabs; }, show:show };
     show(0);
   });
 
@@ -406,6 +466,10 @@
       tabs.forEach(function(t,ti){ t.setAttribute('aria-selected', ti===n?'true':'false'); t.tabIndex = ti===n?0:-1; });
       panels.forEach(function(p,pi){ p.hidden = pi!==n; });
       if(focus) tabs[n].focus();
+      /* nested picture galleries: refresh lesson ‹ › titles for the newly visible gallery */
+      if(box.classList.contains('sx18-pics')){
+        lessonSets.forEach(function(s){ if(s.syncTopNavTitles) s.syncTopNavTitles(); });
+      }
     }
     tabs.forEach(function(t,ti){
       var pid = 'pr'+boxN+'-'+ti;
@@ -630,22 +694,27 @@
   /* ---------- figure walkthroughs: link numbered markers and steps ---------- */
   /* Stepper: the picture on one side, one step at a time on the other, with Previous/Next and step dots. */
   $$('figure.wt').forEach(function(f){
-    var marks = $$('.wk-mark', f), lis = $$('ol.walk li', f), det = f.querySelector('.walk-d'), n = lis.length; if(!n) return;
-    var stepImage = f.querySelector('img[src="images/m1-adult-work.jpg"], img[src="images/m1-classroom.jpg"], img[src="images/m2-brain-pathways.jpg"], img[src="images/m2-synapse-normal.jpg"], img[src="images/m3-assessment.jpg"], img[src="images/m3-rating-scales.jpg"], img[src="images/m3-baseline.jpg"], img[src="images/m4-parent-training.jpg"], img[src="images/m4-adult-cbt.jpg"]');
+    var marks = $$('.wk-mark', f), lis = $$('ol.walk li', f), det = f.querySelector('.walk-d');
+    var stepKeys = lis.map(function(li){ return li.dataset.s; });
+    if(f.closest('#m1') && f.dataset.imageSteps){
+      stepKeys = Array.from({length:parseInt(f.dataset.imageSteps,10)||0},function(_,i){ return String(i+1); });
+    }
+    var n = stepKeys.length; if(!n) return;
+    var stepImage = f.querySelector('img[src="images/m1-adult-work.jpg"], img[src="images/m1-classroom.jpg"], img[src="images/m1-domains-step-1-inattention.png"], img[src="images/m2-brain-pathways.jpg"], img[src="images/m2-synapse-normal.jpg"], img[src="images/m3-assessment.jpg"], img[src="images/m3-rating-scales.jpg"], img[src="images/m3-baseline.jpg"], img[src="images/m4-parent-training.jpg"], img[src="images/m4-adult-cbt.jpg"]');
     var stepImages = [];
     if(stepImage && stepImage.getAttribute('src')==='images/m1-adult-work.jpg') stepImages = [
-      'images/m1-adult-step-1-emotional-overwhelm.png',
-      'images/m1-adult-step-2-disorganisation.png',
-      'images/m1-adult-step-3-distractibility.png',
-      'images/m1-adult-step-4-inner-restlessness.png',
-      'images/m1-adult-step-5-childhood-onset.png'
+      'images/m1-depth-adult-emotions.png',
+      'images/m1-depth-adult-organisation.png',
+      'images/m1-depth-adult-distraction.png',
+      'images/m1-depth-adult-restlessness.png',
+      'images/m1-depth-adult-childhood.png'
     ];
     if(stepImage && stepImage.getAttribute('src')==='images/m1-classroom.jpg') stepImages = [
-      'images/m1-child-step-1-pattern-over-time.png',
-      'images/m1-child-step-2-peer-comparison.png',
-      'images/m1-child-step-3-teacher-informant.png',
-      'images/m1-child-step-4-impairment.png',
-      'images/m1-child-step-5-pharmacist-support.png'
+      'images/m1-depth-child-pattern.png',
+      'images/m1-depth-child-development.png',
+      'images/m1-depth-child-settings.png',
+      'images/m1-depth-child-impact.png',
+      'images/m1-depth-child-support.png'
     ];
     if(stepImage && stepImage.getAttribute('src')==='images/m2-brain-pathways.jpg') stepImages = [
       'images/m2-brain-step-1-prefrontal-cortex.png',
@@ -655,6 +724,46 @@
       'images/m2-brain-step-5-clinical-monitoring.png'
     ];
     var synapseAlts = null;
+    if(stepImage && stepImage.getAttribute('src')==='images/m1-classroom.jpg'){
+      f.classList.add('m1-illustrated');
+      stepImage.width=1024;stepImage.height=1536;
+      synapseAlts = [
+        "Repeated examples of losing instructions and leaving tasks unfinished appear over several months, then a clinician checks symptom frequency and developmental expectations. In children up to age sixteen, a domain needs at least six of nine symptoms for at least six months; full diagnostic criteria also apply.",
+        "A clinician compares a child’s repeated difficulties with what is expected for their developmental level, while a teacher considers task difficulty, age and support. Children do not all develop at the same pace, and comparison should not be based on the quietest classmate or one lesson.",
+        "A parent describes homework and routines at home, a teacher describes lessons and peer interactions, and a specialist compares these accounts with the child’s own experience. Several symptoms must occur in two or more settings; reports may differ and the differences need exploration.",
+        "A child misses a key instruction, leaves schoolwork incomplete and repeatedly needs extra support at home and school. The clinician explores the actual effect on learning, relationships and wellbeing, including the effort needed to cope, rather than judging only grades or symptom numbers.",
+        "A pharmacist listens to the parent and child, helps them prepare specific home and school examples for the appropriate assessment pathway, and encourages practical support from school and family while they wait. Support should not depend on having a formal diagnosis first."
+      ];
+    }
+    if(stepImage && stepImage.getAttribute('src')==='images/m1-adult-work.jpg'){
+      f.classList.add('m1-illustrated');
+      stepImage.width=1024;stepImage.height=1536;
+      synapseAlts = [
+        "A small work setback is followed by a strong frustrated response, then a strained conversation and unfinished work. Ask about triggers, intensity and recovery; emotional overwhelm is associated with ADHD but is not one of its core diagnostic symptoms.",
+        "An adult begins a work report, loses track as several unrelated tasks compete, and misses a deadline despite reminders. Assess planning, follow-through, frequency, longstanding pattern and real-life consequences rather than using a cluttered desk as proof of ADHD.",
+        "An adult works on a report, a phone notification pulls attention to a message and another task, and the original report remains unfinished. The clinically useful question is how often distraction interrupts tasks, across settings and over time, not whether someone checks a phone once.",
+        "An adult may appear seated and quiet while feeling restless, tapping a foot or fingers, and needing to move during a meeting. Explore the longstanding pattern, its context and impact, and distinguish it from anxiety, sleep problems or other causes.",
+        "A timeline follows the same person from age eight, when school and home examples showed symptoms, to adulthood, when work and home difficulties prompt an assessment. A clinician combines the person’s history, informant accounts and records; several symptoms must have been present before age twelve, not necessarily diagnosed then."
+];
+    }
+    if(stepImage && stepImage.getAttribute('src')==='images/m1-domains-step-1-inattention.png'){
+      f.classList.add('m1-illustrated');
+      stepImage.width=1024;stepImage.height=1536;
+      stepImages = [
+        "images/m1-depth-domain-inattention.png",
+        "images/m1-depth-domain-hyperactivity.png",
+        "images/m1-depth-domain-impulsivity.png",
+        "images/m1-depth-presentations.png",
+        "images/m1-depth-domain-goals.png"
+      ];
+      synapseAlts = [
+        "A child loses a multi-step classroom instruction and leaves a worksheet unfinished; an adult loses track of work steps and misplaces belongings. These examples explain inattention as difficulties sustaining attention, remembering and following through, not lack of intelligence or effort.",
+        "A child repeatedly gets up during a seated lesson, while an adult may remain seated but fidget and feel a need to move. Hyperactivity is judged against developmental expectations and context, not ordinary movement or one restless meeting.",
+        "A child blurts out an answer before a teacher has finished the question; an adult speaks over a colleague before their turn. The sequence illustrates acting or speaking before pausing, and the impact on learning or conversations. Impulsivity is part of the hyperactivity-impulsivity domain.",
+        "Drawn comparison of predominantly inattentive, predominantly hyperactive-impulsive and combined ADHD presentations, showing which symptom-domain thresholds are met over the past six months. At least six of nine per domain up to age sixteen, or five of nine from age seventeen. Full diagnostic criteria must also be met.",
+        "An adult and clinician record a baseline, agree specific goals that matter to the person, and review symptoms, daily functioning and unwanted effects together. A report being completed and fewer interruptions are examples of goals, not guaranteed treatment results."
+      ];
+    }
     if(stepImage && stepImage.getAttribute('src')==='images/m3-rating-scales.jpg'){
       stepImages = [
         'images/m3-rating-step-1-parent.png',
@@ -753,7 +862,7 @@
     if(det){ det.open = true; det.addEventListener('toggle', function(){ if(!det.open) det.open = true; }); }
     f.classList.add('wt-step');
     var nav = document.createElement('div'); nav.className = 'wt-nav';
-    var dh = ''; lis.forEach(function(li,i){ dh += '<button type="button" class="wt-dot" data-s="'+li.dataset.s+'" aria-label="Step '+(i+1)+'"></button>'; });
+    var dh = ''; stepKeys.forEach(function(key,i){ dh += '<button type="button" class="wt-dot" data-s="'+key+'" aria-label="Step '+(i+1)+'"></button>'; });
     nav.innerHTML = '<button type="button" class="btn secondary wt-prev" aria-label="Previous step">←</button><span class="wt-mid"><span class="wt-pos" aria-live="polite"></span><span class="wt-dots">'+dh+'</span></span><button type="button" class="btn wt-next" aria-label="Next step">→</button>';
     (det || f).appendChild(nav);
     var dots = $$('.wt-dot', nav), pos = nav.querySelector('.wt-pos'), prev = nav.querySelector('.wt-prev'), next = nav.querySelector('.wt-next'), cur = 0, first = true;
@@ -779,9 +888,9 @@
       (over.decode ? over.decode().then(go, go) : (over.onload = go));
     }
     function sel(k){
-      cur = Math.max(0, lis.findIndex(function(li){ return li.dataset.s===k; }));
+      cur = Math.max(0, stepKeys.indexOf(k));
       if(stepImage && stepImages[cur]){
-        swapImage(stepImages[cur], synapseAlts ? synapseAlts[cur] : 'Illustration for step '+(cur+1)+': '+lis[cur].textContent);
+        swapImage(stepImages[cur], synapseAlts ? synapseAlts[cur] : 'Illustration for step '+(cur+1)+(lis[cur]?': '+lis[cur].textContent:''));
         if(!first){ preload(cur+1); preload(cur-1); }
       }
       marks.forEach(function(b){ b.classList.toggle('cur', b.dataset.s===k); });
@@ -792,9 +901,9 @@
     }
     marks.forEach(function(b){ b.addEventListener('click', function(){ sel(b.dataset.s); }); });
     dots.forEach(function(d){ d.addEventListener('click', function(){ sel(d.dataset.s); }); });
-    prev.addEventListener('click', function(){ sel(lis[Math.max(0,cur-1)].dataset.s); });
-    next.addEventListener('click', function(){ sel(lis[Math.min(n-1,cur+1)].dataset.s); });
-    sel(lis[0].dataset.s); first = false;
+    prev.addEventListener('click', function(){ sel(stepKeys[Math.max(0,cur-1)]); });
+    next.addEventListener('click', function(){ sel(stepKeys[Math.min(n-1,cur+1)]); });
+    sel(stepKeys[0]); first = false;
     if(stepImages.length && 'IntersectionObserver' in window){   /* get step 2 ready once the figure is on screen */
       var io = new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ preload(cur+1); io.disconnect(); } });
       io.observe(f);

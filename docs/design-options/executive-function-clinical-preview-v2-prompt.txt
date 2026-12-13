@@ -1,0 +1,69 @@
+Executive function clinical illustration — approval-only preview
+Status: NOT implemented. No existing website image or code changed in this pass.
+Mode: built-in image generation (not CLI/API fallback).
+Selected preview: docs/design-options/executive-function-clinical-preview-v2.png
+Style/character reference: images/m1-feature-executive-function.png
+Original requested portrait resolution was advisory; inspect the actual output dimensions. No upscaling applied.
+Clinical source checks:
+https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know
+https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know
+https://www.nice.org.uk/guidance/ng87/chapter/recommendations
+
+Exact generation prompt:
+Use case: scientific-educational.
+Asset type: ONE approval-only clinical teaching illustration, not a website UI and not a set of images. User wants a substantially more explanatory step-by-step replacement concept for an executive-function illustration.
+Image 1 is a CHARACTER AND MEDIUM REFERENCE ONLY, NOT a layout reference. Keep the clearly adult medium-brown-skinned woman aged about 30, short dark curly bob, mustard cardigan and cream shirt. Preserve genuine hand-drawn gouache and coloured-pencil humanity but REDESIGN the teaching architecture completely. Cleaner clinical editorial illustration: off-white background, very light paper texture, navy high-contrast text, teal organised headings, coral possible-bottleneck callouts, sage support callouts. Minimal room decoration; no repeated generic desk portraits. Detailed OBJECTS, SEQUENCES, CALLOUTS AND MEANINGFUL ARROWS must do most of the explaining.
+Output: a high-resolution PORTRAIT poster in 2:3 aspect ratio, ideally 2048 x 3072. Generous margins. Clear top-to-bottom reading order and large crisp lettering. Five numbered horizontal teaching bands stacked vertically. Every band has three consistent columns: SKILL (about 23% width), ILLUSTRATED EXAMPLE (about 47%), SUPPORT + CLINICAL QUESTION (about 30%). Keep every word comfortably readable at full size; no tiny footnotes. Draw naturally proportioned hands. Show the SAME work-report task throughout, not disconnected cases or simultaneous alternative people.
+
+Exact main title: "Executive function"
+Exact subtitle: "How we turn an intention into completed action"
+Definition below: "The skills that help us plan, start, hold information in mind, monitor progress and switch tasks."
+Case ribbon: "One everyday example: write and send a short work report."
+
+Column headers, once above the five bands: "THE SKILL", "WHERE IT CAN GET STUCK", "SUPPORT TO TRY".
+
+BAND 1, number 1, heading "Plan and prioritise".
+Skill sentence: "Choose the goal and put actions in order."
+Central illustration: several competing task cards and a report brief lead to a messy branching tangle, then a clearly ordered FOUR-card process. The woman's gesture and gaze indicate uncertainty about the first action, not laziness or low intelligence. Thought bubble exact: "Where do I begin?"
+Support column: four small legible connected action cards exact "Outline → Draft → Check → Send".
+Small clinician speech-bubble icon with exact question: "Where does the task first get stuck?"
+
+BAND 2, number 2, heading "Start".
+Skill sentence: "Move from deciding to doing."
+Central illustration: draw an obvious gap between an intention bubble "Write the report" and an open blank document, then an arrow to a close-up first visible action: typing one heading. Do not merely show daydreaming followed by a magically completed report.
+Patient bubble: "I know the steps, but I am not starting."
+Support text exact: "Open the file. Write one heading."
+Clinician question exact: "What happens between deciding and starting?"
+
+BAND 3, number 3, heading "Hold the next step".
+Skill sentence: "Working memory keeps information available while we use it."
+Central illustration: show an incoming message interrupting the report workflow. A thought-bubble sequence has its next-step card fade, clearly labelled "Interruption"; a connected EXTERNAL visible next-step card beside the screen restores orientation. Show the current report still in progress, not a lost laptop or generic forgetfulness.
+Patient bubble: "After an interruption, I lose my next step."
+Support card exact: "Next: add one example."
+Support text exact: "Keep the next action visible."
+Clinician question exact: "What gets lost when you are interrupted?"
+
+BAND 4, number 4, heading "Monitor time and progress".
+Skill sentence: "Notice time passing and compare progress with the goal."
+Central illustration: a close-up report still stuck on its opening paragraph, a clear clock/check-in cue and a qualitative process strip "Draft → Check → Send". Emphasise mismatch between time spent and task progress; NO invented numerical graph, before/after treatment metric or impossible clock face.
+Patient bubble: "I keep polishing the opening and lose track of time."
+Support text exact: "Pause: what is done, what remains, what is next?"
+Clinician question exact: "How do you know when to review progress?"
+
+BAND 5, number 5, heading "Finish and switch".
+Skill sentence: "Stop, check completion and move to the next task."
+Central illustration: woman pauses at a clearly defined completion checklist, sends the work report, and deliberately shifts to a new task card. Draw an explicit 3-step mini-sequence with labelled objects "Check", "Sent", "Next task". Do not imply support guarantees success or that every task can be finished immediately.
+Patient bubble: "I find it hard to stop, even when it is enough."
+Support text exact: "Agree what 'done' means. Check, send, switch."
+Clinician question exact: "What helps you stop one task and start another?"
+
+BOTTOM CLINICAL REASONING BAND, separate from the five skill bands:
+Heading exact "Bring it back to clinical assessment"
+Three compact cards with exact text:
+"Pattern: childhood history and different settings."
+"Impact: deadlines, effort and support already needed."
+"Alternatives: sleep, mood, anxiety and other explanations."
+Closing teaching line exact: "Executive difficulties are not specific to ADHD. Choose support with the person."
+
+Accuracy constraints: this is an illustrative FUNCTIONAL TEACHING MODEL, not a claim about one damaged brain region, a diagnostic test, five formal ADHD diagnostic criteria or a guaranteed treatment response. No brain scans, neurotransmitter explanations, medication instructions, intelligence comparisons, moral judgement, citations, source notes, resolution badges, watermarks or extra text. Do not add flowers, plants or stacks of decorative books. The user wants clinical explanation with clear cause-and-process relationships, not decorative repetition. Render the specified words accurately and only once in the intended locations.
+

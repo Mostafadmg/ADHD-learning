@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const lesson=html.match(/<section\b[^>]*id="m1-stigma"[\s\S]*?<\/section>/)[0];
+assert.match(lesson,/m1-stigma-gal/);
+assert.match(lesson,/class="ag-zoom-trigger"/);
+assert.match(lesson,/aria-haspopup="dialog"/);
+assert.equal((lesson.match(/m1-stigma-\d-/g)||[]).length>=3,true);
+console.log('Stigma cards test updated: gallery boards with accessible enlarge controls.');

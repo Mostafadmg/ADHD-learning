@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const lesson=html.match(/<section class="lesson" data-title="How common it is and why it matters"[\s\S]*?<\/section>/)[0];
+assert.equal((lesson.match(/<article class="cost">/g)||[]).length,6);
+assert.equal((lesson.match(/<div class="stat">/g)||[]).length,6);
+assert.equal((lesson.match(/class="m1-nc"/g)||[]).length,3);
+assert.ok(!/cost-src|How to read this evidence|A changing presentation does not tell the whole story|In the UK, diagnosis and prescribing/.test(lesson));
+console.log('Lesson 8: six outcome cards, six statistics and three life-stage cards retained; all selected content removed.');

@@ -1,7 +1,7 @@
-/* M5 lesson 3: release profile explorer. Pick a product to see one dose at 07:30 across the day. The part released
+/* M5 lesson 8: release profile explorer. Pick a product to see one dose at 07:30 across the day. The part released
    at once (IR) and the part released later (MR) are stacked, numbered markers show the key moments (explained in the
    side panel), and a time cursor (drag or tap the chart, or use the arrow keys) shows which part is working.
-   Shapes come from the shared release model (js/release-model.js, also used by the lesson 4 day builder) and heights
+   Shapes come from the shared release model (js/release-model.js, also used by the lesson 9 day builder) and heights
    are relative. Timings and durations in the text, and the "lasts" bars, are from the SmPCs and SPS (28 Aug 2025).
    Markup: an empty [data-rp] box; this script builds everything inside it. */
 (function () {
@@ -84,7 +84,7 @@
         { k: 'end', t: 'Still working at 13–14 hours', d: 'In studies the effect was still there 13 hours after the dose in children and 14 hours in adults.' }
       ],
       practice: ['Not methylphenidate: shown to compare the shape of the day.', 'Give it in the morning; afternoon doses can stop sleep. Watch evening appetite.'],
-      brands: 'Elvanse. Lesson 5 covers it in full.',
+      brands: 'Elvanse. The amfetamines lesson covers it in full.',
       strengths: ''
     }
   };

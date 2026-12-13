@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const figure=html.match(/<figure\b[^>]*id="m1-settings-illustrated"[\s\S]*?<\/figure>/)[0];
+assert.ok(!figure.includes('<figcaption'),'Selected settings caption removed');
+assert.match(figure,/images\/m1-depth-settings.png/,'Teaching image retained');
+assert.match(figure,/class="ag-zoom-trigger"/,'Image enlargement retained');
+const after=html.slice(html.indexOf(figure)+figure.length);
+assert.ok(after.startsWith('<p class="cl-progress"><strong>Watch out:</strong>'),'All three selected cards removed; following lesson content preserved');
+console.log('Settings illustration: caption and three cards removed; image, enlargement button and following content retained.');

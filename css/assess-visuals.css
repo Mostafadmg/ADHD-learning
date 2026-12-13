@@ -1,12 +1,12 @@
 /* Sidebar previews with an accessible full-size image modal. */
-#m4 .ag-zoom-trigger{display:block;width:100%;padding:0;border:0;border-radius:12px;background:transparent;font:inherit;cursor:zoom-in;text-align:left}
+#m4 .ag-zoom-trigger{display:block;width:100%;padding:0;border:0;border-radius:12px;background:transparent;font:inherit;cursor:pointer;text-align:left}
 #m4 .ag-zoom-trigger:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
 #m4 .ag-zoom-trigger picture{display:block}
-:is(#ag-app,#sp) .ag-zoom-trigger{display:block;width:100%;padding:0;border:0;border-radius:10px;background:#fff;color:var(--navy);font:inherit;cursor:zoom-in;overflow:hidden;text-align:left}
-:is(#ag-app,#sp) .ag-zoom-trigger:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
-:is(#ag-app,#sp) .ag-zoom-trigger:hover .ag-zoom-hint{background:#d7eeec}
-:is(#ag-app,#sp) .ag-zoom-trigger img,:is(#ag-app,#sp) .ag-zoom-trigger svg{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;border-radius:10px 10px 0 0}
-:is(#ag-app,#sp) .ag-zoom-hint{display:flex;justify-content:center;align-items:center;min-height:44px;padding:.4rem .6rem;background:#edf6f5;color:#0b6664;font-size:.9rem;font-weight:600}
+:is(#ag-app,#sp,#m1-domain-walkthrough,.m1-illustrated,figure.wt-step-images) .ag-zoom-trigger{display:block;width:100%;padding:0;border:0;border-radius:10px;background:#fff;color:var(--navy);font:inherit;cursor:pointer;overflow:hidden;text-align:left}
+:is(#ag-app,#sp,#m1-domain-walkthrough,.m1-illustrated,figure.wt-step-images) .ag-zoom-trigger:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+:is(#ag-app,#sp,#m1-domain-walkthrough,.m1-illustrated,figure.wt-step-images) .ag-zoom-trigger img,:is(#ag-app,#sp,#m1-domain-walkthrough,.m1-illustrated,figure.wt-step-images) .ag-zoom-trigger svg{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;border-radius:10px}
+/* Images remain labelled buttons; only their redundant visible footer is hidden. */
+.ag-zoom-hint{display:none!important}
 #ag-app .ag-vis .fz-btn,#ag-app .ag-fig .fz-btn{display:none}
 .ag-image-lock,.ag-image-lock body{overflow:hidden}
 .ag-image-dialog{width:min(1180px,96vw);max-width:96vw;max-height:94dvh;padding:0;border:0;border-radius:16px;background:#fff;color:#16324f;box-shadow:0 24px 80px #0005}

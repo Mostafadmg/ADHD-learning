@@ -1,0 +1,11 @@
+/* Detailed Module 1 teaching sheets must be readable, not cropped into thumbnail layouts. */
+#m1 figure.wt.m1-depth-figure{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.8rem;padding:.8rem}
+#m1 figure.wt.m1-depth-figure>.overlay-fig,#m1 figure.wt.m1-depth-figure>figcaption,#m1 figure.wt.m1-depth-figure>.walk-d{grid-column:auto;grid-row:auto;width:100%;min-width:0}
+#m1 .m1-depth-figure img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+#m1 .m1-depth-figure .ag-zoom-trigger{cursor:pointer}
+#m1 .m1-depth-figure .wk-mark,#m1 .m1-depth-figure .tag{display:none}
+#m1 .ov-hero:has(.m1-depth-figure){grid-template-columns:minmax(0,1fr)}
+#m1 .ov-art.m1-depth-figure{display:block;align-self:auto}
+#m1 .ov-art.m1-depth-figure img{height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+#m1 .ov-art.m1-depth-figure .ov-art-caption{display:block;height:auto}
+@media(max-width:600px){#m1 figure.wt.m1-depth-figure{padding:.45rem;gap:.65rem}}

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"/>
+<title><span class="hi">MODULE 2</span> · THINKING MODELS IN CLINIC</title>
+<style>/* Shared style for Module 2 coded infographics — matches causes board */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+:root {
+  --navy: #16324f;
+  --navy-2: #1c3f63;
+  --ink: #243447;
+  --muted: #5b6b7b;
+  --line: #d7e0ea;
+  --paper: #ffffff;
+  --cream: #f7f9fc;
+  --gold: #f2c14e;
+  --gold-d: #e3a820;
+  --blue: #1f8fd6;
+  --blue-l: #e8f5fc;
+  --green: #5fad3d;
+  --green-l: #eef8e8;
+  --orange: #ef8a2a;
+  --orange-l: #fff3e6;
+  --purple: #8b4fbf;
+  --purple-l: #f4ecfb;
+  --red: #c0392b;
+  --red-l: #fdeceb;
+  --teal: #0b6664;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #e8eef4;
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.board {
+  width: 1080px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(22,50,79,.18);
+}
+.hdr {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  padding: 22px 28px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+.hdr h1 {
+  margin: 0;
+  font-family: Nunito, sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+.hdr h1 .hi { color: var(--gold); }
+.hdr p {
+  margin: 8px 0 0;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: #d7e6f5;
+  max-width: 680px;
+}
+.badge {
+  flex: none;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: Nunito, sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: 999px;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.12);
+}
+.badge .ck {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--navy); color: var(--gold);
+  display: grid; place-items: center; font-size: 12px;
+}
+.body { padding: 18px 22px 16px; display: grid; gap: 14px; background: #f3f6fa; }
+.card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+}
+.card-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.card-h .n {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--navy); color: #fff;
+  display: grid; place-items: center;
+  font-family: Nunito, sans-serif; font-weight: 800; font-size: 14px;
+}
+.card-h h2 {
+  margin: 0;
+  font-family: Nunito, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.card-h h2 small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .02em;
+  text-transform: none;
+  margin-top: 1px;
+}
+.lead {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.lead b { color: var(--navy); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 999px; padding: 4px 10px;
+  font-size: 12px; font-weight: 700;
+}
+.row-net {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1.1fr) minmax(0, 1.4fr);
+  gap: 10px;
+  align-items: start;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #eef2f6;
+  margin-bottom: 6px;
+}
+.row-net:last-child { margin-bottom: 0; }
+.dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  font-size: 13px; font-weight: 800;
+}
+.row-net b { display: block; color: var(--navy); font-size: 14px; line-height: 1.25; }
+.row-net .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+.row-net p { margin: 0; font-size: 13.5px; line-height: 1.35; }
+.row-net .adhd { color: #8a3b18; }
+.tone-blue .dot, .tone-blue { --c: var(--blue); }
+.tone-green .dot, .tone-green { --c: var(--green); }
+.tone-orange .dot, .tone-orange { --c: var(--orange); }
+.tone-purple .dot, .tone-purple { --c: var(--purple); }
+.dot { background: var(--c, var(--navy)); }
+.mini-brain {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: block;
+}
+.note {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--blue-l);
+  color: var(--navy);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.warn {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #f0b4ad;
+  background: var(--red-l);
+}
+.warn .ico {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--red); color: #fff;
+  display: grid; place-items: center; font-weight: 800;
+}
+.warn b { display: block; color: var(--red); font-size: 14px; margin-bottom: 2px; }
+.warn p { margin: 0; font-size: 13px; line-height: 1.4; }
+.foot {
+  display: grid;
+  grid-template-columns: 1.1fr 1.15fr 1.1fr;
+  gap: 10px;
+  padding: 0 22px 18px;
+  background: #f3f6fa;
+}
+.fbox {
+  border-radius: 12px;
+  padding: 12px 13px;
+  min-height: 96px;
+}
+.fbox h3 {
+  margin: 0 0 6px;
+  font-family: Nunito, sans-serif;
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.fbox p, .fbox li { margin: 0; font-size: 13px; line-height: 1.35; }
+.fbox ul { margin: 0; padding-left: 1.1rem; }
+.fbox.navy { background: var(--navy); color: #fff; }
+.fbox.navy h3 { color: var(--gold); }
+.fbox.warnbox { background: #fff; border: 1.5px solid #f0b4ad; }
+.fbox.warnbox h3 { color: var(--red); }
+.fbox.take { background: #fff8e6; border: 1.5px solid #f0d48a; }
+.fbox.take h3 { color: #8a6200; }
+.icon-row {
+  display: grid; gap: 8px;
+}
+.icon-row .item {
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--cream);
+  border: 1px solid #e8eef4;
+}
+.icon-row .item .ic {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: grid; place-items: center;
+  background: var(--navy); color: #fff; font-size: 14px;
+}
+.icon-row .item b { display: block; color: var(--navy); font-size: 13.5px; }
+.icon-row .item span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.3; margin-top: 1px; }
+.box {
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.box h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--navy); }
+.box p { margin: 0; font-size: 13px; line-height: 1.35; }
+.box.blue { background: var(--blue-l); border-color: #b9daf0; }
+.box.green { background: var(--green-l); border-color: #c5e6b5; }
+.box.orange { background: var(--orange-l); border-color: #f3d0a8; }
+.box.purple { background: var(--purple-l); border-color: #dcc5ef; }
+.chars {
+  display: flex; gap: 14px; align-items: flex-end; justify-content: center;
+  min-height: 120px; padding: 6px 0 2px;
+}
+.char-svg { width: 78px; height: 110px; display: block; }
+.char-svg.kid { width: 68px; height: 98px; }
+.char-svg.doc { width: 82px; height: 112px; }
+.funnel {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px;
+}
+.funnel .chip {
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px; font-size: 12.5px; font-weight: 700; color: var(--navy);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.funnel .chip i { font-style: normal; }
+.kicker { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; }
+
+
+.clinic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.clinic-tile{border:1.5px solid var(--line);border-radius:12px;padding:12px 12px 14px;background:#fff;min-height:0}
+.clinic-tile .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;margin-bottom:8px}
+.clinic-tile h3{margin:0 0 4px;font-family:Nunito,sans-serif;font-size:16px;font-weight:800}
+.clinic-tile p{margin:0;font-size:13px;line-height:1.35;color:var(--muted)}
+.clinic-tile.t-act{border-top:4px solid #5fad3d}.clinic-tile.t-act .ic{background:#eef8e8;color:#3f8a22}
+.clinic-tile.t-foc{border-top:4px solid #1f8fd6}.clinic-tile.t-foc .ic{background:#e8f5fc;color:#1f8fd6}
+.clinic-tile.t-eff{border-top:4px solid #0b6664}.clinic-tile.t-eff .ic{background:#e6f4f3;color:#0b6664}
+.clinic-tile.t-emo{border-top:4px solid #c0392b}.clinic-tile.t-emo .ic{background:#fdeceb;color:#c0392b}
+.clinic-tile.t-mem{border-top:4px solid #8b4fbf}.clinic-tile.t-mem .ic{background:#f4ecfb;color:#8b4fbf}
+.clinic-tile.t-actn{border-top:4px solid #16324f}.clinic-tile.t-actn .ic{background:#eef2f6;color:#16324f}
+.ctx-row{display:grid;grid-template-columns:28px 90px 1fr;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid #eef2f6;font-size:13.5px}
+.ctx-row:last-child{border-bottom:0}
+.ctx-row b{font-family:Nunito,sans-serif;font-size:13.5px}
+.ctx-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#e8f5fc;color:#1f8fd6;font-size:14px}
+.mid2{display:grid;grid-template-columns:1.4fr .9fr;gap:12px}
+.warn-stack{display:grid;gap:10px}
+.warn-card{border-radius:12px;padding:12px;border:1.5px solid var(--line);background:#fff}
+.warn-card.red{border-left:5px solid #c0392b;background:#fff8f7}
+.warn-card.blue{border-left:5px solid #1f8fd6;background:#f7fbfe}
+.warn-card h4{margin:0 0 4px;font-family:Nunito,sans-serif;font-size:14px}
+.warn-card p{margin:0;font-size:13px;line-height:1.35;color:var(--muted)}
+.actions3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.act{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);border-radius:12px;padding:12px;color:#fff}
+.act .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--gold);color:var(--navy);font-family:Nunito,sans-serif;font-weight:800;font-size:13px;margin-bottom:6px}
+.act h4{margin:0 0 4px;font-family:Nunito,sans-serif;font-size:15px;color:#fff}
+.act p{margin:0;font-size:12.5px;line-height:1.35;color:#d7e6f5}
+.navy-band{background:linear-gradient(180deg,var(--navy),var(--navy-2));border-radius:14px;padding:14px 16px;color:#fff}
+.navy-band > h3{margin:0 0 10px;font-family:Nunito,sans-serif;font-size:16px}
+.navy-band > h3 small{display:block;font-size:12.5px;font-weight:600;color:#d7e6f5;margin-top:2px}
+.map-list{display:grid;gap:6px}
+.map-row{display:grid;grid-template-columns:1fr auto 110px;gap:8px;align-items:center;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.map-row .why{font-weight:700}
+.map-row .arr{color:var(--muted);font-weight:800}
+.map-row .cluster{font-family:Nunito,sans-serif;font-weight:800;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-align:center;font-size:12.5px}
+.pill-y{display:inline-block;background:var(--gold);color:var(--navy);font-family:Nunito,sans-serif;font-weight:800;padding:4px 10px;border-radius:999px;font-size:13px}
+.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.three-col .box{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.three-col h4{margin:0 0 6px;font-family:Nunito,sans-serif;font-size:14.5px}
+.three-col p{margin:0;font-size:13px;line-height:1.35;color:var(--muted)}
+.res-rows{display:grid;gap:6px}
+.res-row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:start;font-size:13px}
+.res-row span{font-family:Nunito,sans-serif;font-weight:800;font-size:12px;border-radius:999px;padding:4px 8px;text-align:center;background:#e8f5fc;color:#1f8fd6}
+.ctx2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note-i{display:flex;gap:8px;align-items:flex-start;background:#eef6fb;border:1px solid #cfe0ef;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.35;margin-top:8px}
+.note-i b{color:#1f8fd6}
+.sub-box{background:#f4ecfb;border:1.5px solid #dcc6ef;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35;margin-top:8px}
+.go-deep{background:#fff8e8;border:1.5px solid #f0d78a;border-radius:12px;padding:12px}
+.go-deep h4{margin:0 0 8px;font-family:Nunito,sans-serif;font-size:14px;color:var(--navy)}
+.go-deep li{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.lead-y{background:#fff4cc;border:1.5px solid #f0d78a;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:800;font-family:Nunito,sans-serif;color:var(--navy);margin:0 0 8px}
+</style>
+</head><body>
+<div class="board" id="board">
+  <header class="hdr">
+    <div>
+      <h1><span class="hi">MODULE 2</span> · THINKING MODELS IN CLINIC</h1>
+      <p>Using simple models to ask better questions, explain ADHD and choose outcomes.</p>
+    </div>
+    <div class="badge"><span class="ck">✓</span> Picture 4 of 4</div>
+  </header>
+  <div class="body">
+<section class="card">
+  <div class="card-h"><span class="n">1</span><h2>The big idea <small>In plain words</small></h2></div>
+  <p class="lead-y">The models earn their place when you turn them into questions.</p>
+  <p class="lead" style="margin:0">Three ideas do most of the work: the same complaint can have different causes, the situation changes performance, and no test replaces the history.</p>
+</section>
+<section class="card">
+  <div class="card-h"><span class="n">2</span><h2>Same complaint, different causes</h2></div>
+  <p style="margin:0 0 8px">Ask <b>how</b> it happens. Example: <span class="pill-y">“I miss deadlines”</span></p>
+  <div class="map-list">
+    <div class="map-row"><span class="why">Never started</span><span class="arr">→</span><span class="cluster">Activation</span></div>
+    <div class="map-row"><span class="why">Started, then drifted</span><span class="arr">→</span><span class="cluster">Focus</span></div>
+    <div class="map-row"><span class="why">Ran out of steam</span><span class="arr">→</span><span class="cluster">Effort</span></div>
+    <div class="map-row"><span class="why">Gave up in frustration</span><span class="arr">→</span><span class="cluster">Emotion</span></div>
+    <div class="map-row"><span class="why">Forgot it was due</span><span class="arr">→</span><span class="cluster">Memory</span></div>
+    <div class="map-row"><span class="why">Did not notice the time going</span><span class="arr">→</span><span class="cluster">Action</span></div>
+  </div>
+  <div class="note-i"><b>i</b><span>Or none of these: low mood, anxiety, sleep loss, or overload. Only lifelong, cross-setting patterns count towards ADHD.</span></div>
+</section>
+<section class="card">
+  <div class="card-h"><span class="n">3</span><h2>Context changes performance</h2></div>
+  <p class="lead" style="margin:0 0 10px">Focus depends on <b>interest, novelty, urgency, reward and outside structure</b>.</p>
+  <div class="ctx2">
+    <div class="clinic-tile t-foc"><div class="ic">🎮</div><h3>Good focus on what they love</h3><p>Does not rule ADHD out. Ask about dull, unrewarded tasks they must start themselves.</p></div>
+    <div class="clinic-tile t-actn"><div class="ic">🏢</div><h3>Poor focus in one place only</h3><p>Points to that place, not to ADHD. Look for the same pattern across settings and across life.</p></div>
+  </div>
+  <div class="sub-box"><b>“My mind only switches off after a drink or a joint.”</b> Treat this as a reason to ask more, not as proof of ADHD. Heavy use can mimic ADHD. More in Module 8.</div>
+</section>
+<section class="card">
+  <div class="card-h"><span class="n">4</span><h2>What research adds, and its limits</h2></div>
+  <div class="res-rows">
+    <div class="res-row"><span>Brain structure</span><div>Small average differences (for example prefrontal cortex). Group finding only.</div></div>
+    <div class="res-row"><span>Brain function</span><div>Differences in how networks connect and switch.</div></div>
+    <div class="res-row"><span>Brain chemicals</span><div>Dopamine and noradrenaline signalling differ on average.</div></div>
+    <div class="res-row"><span>Development</span><div>Brain maturation delayed by about 3 years on average.</div></div>
+    <div class="res-row"><span>Genes</span><div>High heritability (~74%); many genes of tiny effect.</div></div>
+    <div class="res-row"><span>Across groups</span><div>Averages overlap with people without ADHD — not an individual test.</div></div>
+  </div>
+</section>
+<section class="card">
+  <div class="card-h"><span class="n">5</span><h2>In clinic</h2></div>
+  <div class="three-col">
+    <div class="box"><h4>Ask better questions</h4><p>Turn each complaint into “how” questions. Listen for the cluster underneath across settings and life.</p></div>
+    <div class="box"><h4>Explain ADHD</h4><p>“Your brain’s manager finds it hard to start, steer and stop. It is not laziness or a lack of intelligence.”</p></div>
+    <div class="box"><h4>Choose outcomes</h4><p>Pick the two or three clusters causing the most harm and turn them into specific goals for titration and review.</p></div>
+  </div>
+  <div class="go-deep" style="margin-top:10px"><h4>Go deeper</h4>
+    <ul style="margin:0;padding-left:18px">
+      <li>How labels shape self-belief (Module 1)</li>
+      <li>Questions that draw out evidence (Section B)</li>
+      <li>Treatment goals and titration (Module 5)</li>
+    </ul>
+  </div>
+</section>
+</div>
+</div>
+</body></html>

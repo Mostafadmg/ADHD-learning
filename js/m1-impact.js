@@ -45,8 +45,7 @@
     LEVELS.forEach(function(l,i){ h += '<button type="button" role="radio" class="imc-lv imc-l'+i+'" data-v="'+i+'">'+l+'</button>'; });
     h += '</div><p class="imc-desc"></p></div>';
   });
-  h += '</div><div class="imc-out" aria-live="polite"></div></div>'
-    + '<p class="imc-note">Teaching model. In practice you judge impairment from the interview, collateral history and records, and you weigh it as a whole, not by adding up boxes. Source: NICE NG87 1.3.3; DSM-5-TR criteria C and D.</p>';
+  h += '</div><div class="imc-out" aria-live="polite"></div></div>';
   mount.innerHTML = '<div class="imc">'+h+'</div>';
 
   var root = mount.firstChild, out = root.querySelector('.imc-out'), storyEl = root.querySelector('.imc-story');

@@ -7,7 +7,7 @@
   var DT=0.02, H0=5, H1=24, N=Math.round((H1-H0)/DT)+1;
   var WLO=0.36, WHI=1.25, TOO=1.5, YMAX=2;
 
-  /* ---------- formulation models: shared with the M5 lesson 3 explorer (js/release-model.js) ---------- */
+  /* ---------- formulation models: shared with the M5 lesson 8 explorer (js/release-model.js) ---------- */
   var MODEL = RM.MODEL;
   function unit(key){ return RM.curve(key, null, H1-H0); }
   /* ---------- pure dose/licence check (unit-tested: build/test_dosecheck.js) ---------- */

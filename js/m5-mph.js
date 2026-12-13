@@ -1,4 +1,4 @@
-/* M5 lesson 2: methylphenidate products. Three duration tabs (immediate, 8-hour, 12-hour release), the chosen
+/* M5 lesson 7: methylphenidate products. Three duration tabs (immediate, 8-hour, 12-hour release), the chosen
    family's products, and one product card at a time.
    Markup: [data-mph] holds tabs [data-f], lists [data-fl], product buttons [data-p] and cards [data-panel].
    Without JS every list and card stays visible. A link to a heading inside a card (site search) opens that card. */

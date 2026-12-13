@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=path.resolve(__dirname,'..');
+const app=fs.readFileSync(path.join(root,'js/app.js'),'utf8');
+const modal=fs.readFileSync(path.join(root,'js/assess-image-modal.js'),'utf8');
+new vm.Script(app);new vm.Script(modal);
+const expected=['emotions','organisation','distraction','restlessness','childhood'];
+expected.forEach((key,i)=>{
+ const file='images/m1-depth-adult-'+key+'.png';
+ assert.ok(app.includes(file),'Step '+(i+1)+' has a mapped image');
+ const png=fs.readFileSync(path.join(root,file));
+ assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ assert.equal(png.readUInt32BE(16),1024);
+ assert.equal(png.readUInt32BE(20),1536);
+});
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+assert.match(html,/id="m1-adult-walkthrough"/);
+assert.match(modal,/figure\.wt-step-images/,'Step-changing visuals can be enlarged');
+assert.match(modal,/img\.wt-fade/,'The enlarged view uses the incoming step during a fade');
+console.log('Five adult walkthrough PNGs, step mappings, deep link and shared enlargement integration verified.');

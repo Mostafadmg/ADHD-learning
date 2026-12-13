@@ -1,0 +1,26 @@
+'use strict';
+var assert=require('node:assert/strict');
+var decide=require('../js/lesson-footnotes.js').decide;
+function note(classes,text,tag,summary){return decide({classes:classes,text:text,tag:tag||'P',summary:summary||''});}
+assert.equal(note('imc-note','Teaching model. In practice judge impairment. Source: NICE NG87.'),'remove');
+assert.equal(note('src','SourceNICE NG87'),'remove');
+assert.equal(note('ag-mini','Source: NICE NG87 1.7.19'),'remove');
+assert.equal(note('cl-progress','Sources: APA · NICE'),'remove');
+assert.equal(note('sources-d','','DETAILS','Sources for this module'),'archive');
+assert.equal(note('xp-src','','DETAILS','Sources'),'archive');
+assert.equal(note('sources-d','','DETAILS','How doses are shown in this module'),null);
+assert.equal(note('sources-d','','DETAILS','Why lisdexamfetamine or methylphenidate first in adults?'),null);
+assert.equal(note('source-tag','Focus: appetite, sleep and weight'),null);
+assert.equal(note('m11-src','The SmPC gives a rule. Never take a double dose.'),null);
+assert.equal(note('ag-mini','Rate each of the 18 items from 0 to 3.'),null);
+assert.equal(note('xp-note','Schematic curves, not dosing guidance: follow the prescriber’s plan.'),null);
+assert.equal(note('hb-note','Every change of a Schedule 2 product needs a new prescription.'),null);
+assert.equal(note('cl-progress','Choose a medicine, then step through.'),null);
+assert.match(note('mech-src2','Sources: Intuniv SPC. The mode of action is not fully established.').teaching,/not fully established/);
+assert.match(note('pw2-note','Teaching summary. Medicines can be off-label at some ages: check the SmPC.').teaching,/off-label/);
+assert.equal(note('imc-note','Simplified teaching model. The optimal dose differs between people.').intro,true);
+assert.match(note('gst-small','Illustrative examples, not real patients. Consider the criteria at every age.').teaching,/Consider the criteria/);
+assert.equal(note('ag-mini','Mean score = total divided by answered items. Source: Scoring guide.').teaching,'Mean score = total divided by answered items.');
+assert.equal(note('','Source: Product information.','EM'),'remove');
+assert.equal(note('','Do not take a double dose.','EM'),null);
+console.log('21 lesson-footnote classification checks passed.');

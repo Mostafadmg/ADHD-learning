@@ -105,21 +105,21 @@
     var back = document.createElement('a');
     back.className = 'sb-context-back';
     back.href = '#home';
-    back.innerHTML = '<span class="sb-back-ic" aria-hidden="true">←</span><span class="sb-back-label">All modules</span>';
+    back.innerHTML = '<span class="sb-back-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1.4"/><rect x="14" y="4" width="6" height="6" rx="1.4"/><rect x="4" y="14" width="6" height="6" rx="1.4"/><rect x="14" y="14" width="6" height="6" rx="1.4"/></svg></span><span class="sb-back-label">All modules</span>';
+    back.setAttribute('aria-label', 'All modules');
+    back.title = 'Return to all modules';
     back.addEventListener('click', closeMobileMenu);
     context.appendChild(back);
-
-    var start = document.createElement('a');
-    start.className = 'sb-context-back sb-context-start';
-    start.href = 'adhd-assessment/index.html#new';
-    start.innerHTML = '<span class="sb-back-ic" aria-hidden="true">+</span><span class="sb-back-label">Start an assessment</span>';
-    context.appendChild(start);
 
     var head = document.createElement('div');
     head.className = 'sb-context-head';
     head.innerHTML = '<span class="sb-context-num">'+badge+'</span><span class="sb-context-meta"><span class="sb-context-kicker">'+moduleLabel(badge)+'</span><strong class="sb-context-title"></strong><span class="sb-context-progress"></span></span>';
     head.querySelector('.sb-context-title').textContent = module.dataset.title;
     head.querySelector('.sb-context-progress').textContent = position+' · '+doneCount+'/'+state.lessons.length+' complete';
+    /* thin progress bar under the module title */
+    var bar = document.createElement('span'); bar.className = 'sb-context-bar'; bar.setAttribute('aria-hidden', 'true');
+    var fill = document.createElement('i'); fill.style.width = Math.round(doneCount/Math.max(1, state.lessons.length)*100)+'%'; bar.appendChild(fill);
+    head.querySelector('.sb-context-meta').appendChild(bar);
     context.appendChild(head);
 
     var rule = document.createElement('div');
@@ -190,7 +190,6 @@
   tip.setAttribute('aria-hidden', 'true');
   document.body.appendChild(tip);
   function tipName(el){
-    if(el.classList.contains('sb-context-start')) return 'Start an assessment';
     if(el.classList.contains('sb-context-back')) return 'All modules';
     if(el.classList.contains('sb-context-head')) return el.querySelector('.sb-context-title').textContent;
     var t = el.querySelector('.sb-lesson-title');

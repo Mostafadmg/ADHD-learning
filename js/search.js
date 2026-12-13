@@ -29,7 +29,9 @@
     kids:['child','children'], kid:['child'], child:['child','children'], teen:['adolescent','young'], adult:['adult','adults'], elderly:['older'], old:['older'], women:['women','girls','female'], girls:['girls','women','female'],
     dose:['dose','dosing','titrat'], doses:['dose','dosing'], weight:['weight'], appetite:['appetite'], sleep:['sleep','insomnia'], insomnia:['sleep','insomnia'], heart:['cardiac','heart','cardiovascular'], cardiac:['cardiac','cardiovascular','heart'],
     misuse:['misuse','diversion','substance'], pip:['prescriber','independent'], cdao:['accountable','controlled'], ssp:['shortage','protocol'], owing:['owing','owings'], diversion:['diversion','misuse'], drugs:['substance','drug'], alcohol:['alcohol','audit'], cannabis:['cannabis','substance'],
-    shared:['shared','care'], review:['review','annual'], monitoring:['monitoring','monitor'], side:['adverse','side'], effects:['effects','adverse'], interaction:['interaction','interactions'], interactions:['interaction','interactions']
+    shared:['shared','care'], review:['review','annual'], monitoring:['monitoring','monitor'], side:['adverse','side'], effects:['effects','adverse'], interaction:['interaction','interactions'], interactions:['interaction','interactions'],
+    ukaan:['ukaan','quality','standard'], aqas:['ukaan','quality','standard'], stigma:['stigma','masking','self-belief'], masking:['masking','stigma'], rsd:['rejection'],
+    executive:['executive','barkley','brown'], barkley:['barkley','inhibition'], brown:['brown','executive'], models:['thinking','models','barkley','brown'], report:['report','write'], formulation:['formulation','argue'], informant:['informant','informants','collateral'], collateral:['collateral','informant']
   };
 
   /* ---------- index ---------- */
